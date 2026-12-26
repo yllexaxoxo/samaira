@@ -1,0 +1,469 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f8e8ef">
+
+    <title>Samaira Kassiel — Invitation</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&family=Parisienne&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Calistoga&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Afacad:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Afacad:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- BACKGROUND MUSIC -->
+    <audio id="music" loop>
+        <source src="images/fairy song.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- FLOATING FAIRY DECORATIONS -->
+    <div class="fairy-decorations" aria-hidden="true">
+        <span>✧</span>
+        <span>꩜</span>
+        <span>ꕤ</span>
+        <span>✧</span>
+        <span>♡</span>
+        <span>ꕤ</span>
+        <span>꩜</span>
+        <span>✧</span>
+    </div>
+
+    <!-- OPENING -->
+    <section id="opening" class="opening-screen">
+
+        <div class="floral-divider">
+            <img src="images/header.png" alt="Decorative floral header">
+        </div>
+
+        <div class="opening-heading">
+            <p>YOU ARE CORDIALLY INVITED TO</p>
+
+            <img src="images/samaira name.png"
+                alt="Samaira Kassiel"
+                class="maimai-name">
+
+            <p>CHRISTENING ⬩ 1ST BIRTHDAY ⬩ SUNDAY</p>
+            <p>MARCH 28, 2027</p>
+            <span>✧ · · · ♡ · · · ✧</span>
+        </div>
+
+        <!-- ENVELOPE -->
+        <div class="envelope-container" id="envelope">
+            <div class="envelope">
+                <div class="envelope-back"></div>
+
+                <div class="letter">
+                    <div class="letter-border">
+                        <span class="letter-flower">✿</span>
+                        <p>A MAGICAL CELEBRATION</p>
+                        <h2 id="cardBabyName">Samaira Kassiel</h2>
+                        <p>CHRISTENING & FIRST BIRTHDAY</p>
+                        <span class="letter-star">✧</span>
+                    </div>
+                </div>
+
+                <div class="envelope-left"></div>
+                <div class="envelope-right"></div>
+                <div class="envelope-bottom"></div>
+                <div class="envelope-flap"></div>
+
+                <div class="seal-fireworks">
+                    <span>✦</span>
+                    <span>₊⊹</span>
+                    <span>ꕤ</span>
+                    <span>✧</span>
+                    <span>ꕤ</span>
+                    <span>₊⊹</span>
+                    <span>✦</span>
+                    <span>ꕤ</span>
+                    <span>✧</span>
+                    <span>₊⊹</span>
+                    <span>ꕤ</span>
+                    <span>✦</span>
+                </div>
+
+                <div class="envelope-seal">
+                    <img src="images/envelope-seal.png" alt="Envelope Seal">
+                </div>
+
+            </div>
+        </div>
+
+        <button id="openButton" class="open-button">
+            ✧ TAP THE ENVELOPE TO OPEN ✧
+        </button>
+
+        <p id="tapInstruction"></p>
+
+        <!-- OPENING FOOTER -->
+        <footer class="site-footer">
+            <img src="images/footer.png" alt="Decorative floral footer">
+        </footer>
+
+    </section>
+
+
+    <!-- MAIN INVITATION -->
+    <main id="mainInvitation" class="hidden">
+
+        <div class="invitation-container">
+
+            <!-- INVITATION HERO -->
+            <section class="invitation-hero section-reveal">
+
+                <img src="images/header.png"
+                    alt="Decorative floral header"
+                    class="invitation-header">
+
+                <p class="invitation-label">A LITTLE FAIRY IS ON HER WAY</p>
+
+                <h1>A Magical Celebration</h1>
+
+                <img src="images/family-picture.png"
+                    alt="Family Picture"
+                    class="family-picture">
+
+                <img src="images/fairy logo.png"
+                    alt="Fairy Logo"
+                    class="fairy-logo">
+
+                <img src="images/samaira name.png"
+                    alt="Samaira Kassiel"
+                    class="maimai-name">
+
+                <p class="invitation-subtitle">
+                    CHRISTENING & 1ST BIRTHDAY CELEBRATION
+                </p>
+
+                <div class="invitation-message">
+                    <p>
+                        With grateful hearts,
+                        <span class="parents-name">Sourav &amp; Kristen</span>
+                        joyfully invite you to witness and celebrate
+                        the Christening and First Birthday Party of our little fairy.
+                    </p>
+                </div>
+
+                <!-- COUNTDOWN -->
+                    <div class="countdown">
+                        <div class="countdown-item">
+                        <span id="days">00</span>
+                        <small>Days</small>
+                    </div>
+
+                    <div class="countdown-item">
+                        <span id="hours">00</span>
+                        <small>Hours</small>
+                    </div>
+
+                    <div class="countdown-item">
+                        <span id="minutes">00</span>
+                        <small>Minutes</small>
+                    </div>
+
+                    <div class="countdown-item">
+                        <span id="seconds">00</span>
+                        <small>Seconds</small>
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="details section-reveal">
+
+                <p class="eyebrow">SAVE THE DATE</p>
+                <h2>When & Where</h2>
+
+            <div class="details-card">
+                <div class="event-info">
+                    <div class="info-icon">🗓</div>
+                    <h3 id="eventDate">March 28, 2027</h3>
+                    <p id="eventDay">Sunday</p>
+            </div>
+            
+            <div class="detail-divider"></div>
+
+            <div class="event-info">
+                <div class="info-icon">◷</div>
+                <h3 id="eventTime">3:00 PM</h3>
+                <p>Event Time</p>
+            </div>
+
+            <a
+                class="calendar-link"
+                href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Samaira+Kassiel%27s+Christening+%26+Birthday+Celebration&dates=20270328T070000Z/20270328T100000Z&details=Join+us+to+celebrate+Samaira+Kassiel%27s+special+day!&location=Hiland+Beach+Resort%2C+Budiong%2C+Odiongan%2C+Romblon"
+                target="_blank"
+                rel="noopener noreferrer">
+                + ADD TO CALENDAR ↗
+            </a>
+
+            <div class="detail-divider">✧</div>
+            <div class="event-info">
+                <div class="info-icon">🏠︎</div>
+                <h3>Venue</h3>
+                <h4 id="venueName">Hiland Beach Resort</h4>
+                <p id="venueAddress">Budiong, Odiongan, Romblon</p>
+            </div>
+            
+            <a
+                id="venueMap"
+                href="https://www.google.com/maps/search/?api=1&query=Hiland+Beach+Resort+Budiong+Odiongan+Romblon"
+                target="_blank"
+                rel="noopener noreferrer">
+                VIEW LOCATION ↗
+            </a>
+
+            <div class="details-decorations">
+                <img src="images/design-1.png" class="details-flower left" alt="Decorative flower">
+                <img src="images/design-2.png" class="details-flower right" alt="Decorative flower">
+            </div>
+            </div>
+
+        </section>
+        
+        <!-- GALLERY -->
+            <section class="gallery-section section-reveal">
+                <p class="eyebrow">OUR LITTLE SUNSHINE</p>
+                <h2>Little Moments</h2>
+                <p class="section-description">
+                    Twelve months of love, laughter, and little memories.
+                </p>
+
+            <div class="gallery">
+                <div class="gallery-item">
+                <img src="images/month-0.jpg" alt="Samaira at 0 months">
+                <p>0 Months</p>
+            </div>
+
+            <div class="gallery-item">
+                    <img src="images/month-1.jpg" alt="Samaira at 1 month">
+                    <p>1 Month</p>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="images/month-2.jpg" alt="Samaira at 2 months">
+                    <p>2 Months</p>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="images/month-3.jpg" alt="Samaira at 3 months">
+                    <p>3 Months</p>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="images/month-4.jpg" alt="Samaira at 4 months">
+                    <p>4 Months</p>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="images/month-5.jpg" alt="Samaira at 5 months">
+                    <p>5 Months</p>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="images/month-6.jpg" alt="Samaira at 6 months">
+                    <p>6 Months</p>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="images/month-7.jpg" alt="Samaira at 7 months">
+                    <p>7 Months</p>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="images/month-8.jpg" alt="Samaira at 8 months">
+                    <p>8 Months</p>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="images/month-9.jpg" alt="Samaira at 9 months">
+                    <p>9 Months</p>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="images/month-10.jpg" alt="Samaira at 10 months">
+                    <p>10 Months</p>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="images/month-11.jpg" alt="Samaira at 11 months">
+                    <p>11 Months</p>
+                </div>
+            </div>
+
+        </section>
+
+    <!-- DRESS CODE -->
+    <section class="dress-code section-reveal">
+        <div class="dress-code-box">
+            <img src="assets/fairy logo.png" alt="" class="dress-code-logo">
+        <p class="eyebrow">DRESSED FOR THE OCCASION</p>
+        <h2>Dress Code</h2>
+        <p class="section-description">
+            Join us in making this day even more magical.
+            Kindly wear your preferred event colors.
+        </p>
+
+        <div class="color-palette">
+
+                    <div class="butterfly-color">
+                        <img src="images/butterfly-color/white-butterfly.png" alt="White">
+                        <p>White</p>
+                    </div>
+
+                    <div class="butterfly-color">
+                        <img src="images/butterfly-color/khaki-butterfly.png" alt="Khaki">
+                        <p>Khaki</p>
+                    </div>
+
+                    <div class="butterfly-color">
+                        <img src="images/butterfly-color/cream-butterfly.png" alt="Cream">
+                        <p>Cream</p>
+                    </div>
+
+                    <div class="butterfly-color">
+                        <img src="images/butterfly-color/nude-butterfly.png" alt="Nude">
+                        <p>Nude</p>
+                    </div>
+
+                    <div class="butterfly-color">
+                        <img src="images/butterfly-color/off-white-butterfly.png" alt="Off White">
+                        <p>Off White</p>
+                    </div>
+
+                    <div class="butterfly-color">
+                        <img src="images/butterfly-color/ivory-butterfly.png" alt="Ivory">
+                        <p>Ivory</p>
+                    </div>
+                </div>
+
+                <p class="palette-caption">A FAIRYTALE PALETTE</p>
+
+        </div>
+
+    </section>
+
+
+    <!-- GIFT GUIDE -->
+        <section class="gift-section section-reveal">
+            <div class="gift-guide-box">
+                    <img src="images/fairy logo.png" alt="" class="gift-guide-logo">
+                    <p class="eyebrow">A LITTLE TOKEN OF LOVE</p>
+                <h2>Gift Guide</h2>
+
+                <p class="section-description">
+                    Your presence is the greatest gift of all. Should you wish to bring a gift, we would be grateful for something that will accompany Samaira as she grows—whether a beloved book, a learning toy, practical essentials, or a treasured keepsake.
+                </p>
+                
+                <p class="section-description-2">
+                    For those who prefer, contributions to 
+                    <span class="samaira-fund">Samaira's Future Fund</span>
+                    <!--Samaira's Future Fund--> 
+                    are also warmly appreciated and will help support her future milestones.
+                </p>
+
+
+            </div>
+        </section>
+
+
+        <!-- REMINDERS -->
+        <section class="reminders section-reveal">
+            <div class="reminders-box">
+                <img src="images/fairy logo.png" alt="" class="reminders-logo">
+                    <p class="eyebrow">A LITTLE NOTE</p>
+                    <h2>Reminders</h2>
+                <div class="reminder-list">
+                    <p>✧ Please arrive on time.</p>
+                    <p>✧ Kindly keep the celebration child-friendly.</p>
+                    <p>✧ Please sanitize your hands before holding the baby.</p>
+                    <p>✧ We appreciate your understanding and cooperation.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- RSVP -->
+        <section class="rsvp-section section-reveal">
+            <div class="rsvp-box">
+                <img src="images/fairy logo.png"
+                    alt=""
+                    class="rsvp-logo">
+
+                <p class="eyebrow">We hope to see you there!</p>
+                <h2>✧ Kindly RSVP ✧</h2>
+
+                <p class="section-description">
+                    Please let us know if you'll be joining
+                    our little celebration!
+                </p>
+
+                <form id="rsvpForm">
+
+                    <label for="guestName">Your Name</label>
+                    <input id="guestName" type="text" required
+                        placeholder="Enter your name">
+
+                    <label for="attendance">Will you be attending?</label>
+                    <select id="attendance" required>
+                        <option value="">Choose an answer</option>
+                        <option value="Yes, I'll be there">Yes, I'll be there!</option>
+                        <option value="Sorry, can't make it">Sorry, can't make it</option>
+                    </select>
+
+                    <label for="guestMessage">Leave a little wish</label>
+                    <textarea id="guestMessage" rows="4"
+                        placeholder="Write a message..."></textarea>
+
+                    <button class="submit-button" type="submit">
+                        SEND MY RESPONSE ♡
+                    </button>
+                </form>
+                <p id="rsvpFeedback" aria-live="polite"></p>
+            </div>
+        </section>
+
+            <!-- FOOTER -->
+            <footer class="footer">
+                <div class="footer-decoration">✿ ✧ ♡ ✧ ✿</div>
+                <p class="script-text">With love,</p>
+                <img src="images/samaira name.png" class="footer-name" alt="Samaira Kassiel">
+                <p>Thank you for being part of our magical day.</p>
+                <p class="footer-small">MADE WITH LOVE & A LITTLE MAGIC</p>
+                <img src="images/footer.png" alt="Footer decoration">
+            </footer>
+        </div>
+    </main>
+
+    <!-- PHOTO LIGHTBOX -->
+            <div class="lightbox" id="lightbox">
+
+                <button class="lightbox-close" id="lightboxClose">
+                    &times;
+                </button>
+
+                <button class="lightbox-arrow prev" id="lightboxPrev">
+                    &#10094;
+                </button>
+
+                <div class="lightbox-content">
+                    <img src="" alt="" id="lightboxImage">
+                    <p id="lightboxCaption"></p>
+                    <span id="lightboxCounter"></span>
+                </div>
+
+                <button class="lightbox-arrow next" id="lightboxNext">
+                    &#10095;
+                </button>
+            </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
