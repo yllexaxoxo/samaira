@@ -510,7 +510,7 @@ button {
     }
 }
 
-/* top floating music button */
+/* music button */
 .top-action-button {
     position: fixed;
     top: max(16px, env(safe-area-inset-top));
@@ -577,8 +577,7 @@ button {
     outline: none;
 }
 
-
-/* floating navigation */
+/* floating nav */
 .floating-nav {
     position: fixed;
     bottom: 22px;
@@ -622,7 +621,7 @@ button {
     white-space: nowrap;
 }
 
-/* regular navigation links */
+/* regular nav links */
 
 .floating-nav a {
     font-family: 'Afacad', sans-serif;
@@ -715,23 +714,23 @@ button {
 }
 
 #mainInvitation {
-        background:
-            radial-gradient(
-                ellipse at 18% 45%,
-                rgba(232, 217, 255, 0.55) 0%,
-                transparent 55%
+    background:
+        radial-gradient(
+            ellipse at 18% 45%,
+            rgba(232, 217, 255, 0.55) 0%,
+            transparent 55%
             ),
-            radial-gradient(
-                ellipse at 85% 70%,
-                rgba(255, 218, 235, 0.65) 0%,
-                transparent 60%
-            ),
-            #fff8fa;
+        radial-gradient(
+            ellipse at 85% 70%,
+            rgba(255, 218, 235, 0.65) 0%,
+            transparent 60%
+        ),
+        #fff8fa;
 
-        color: var(--text);
-        text-align: center;
-        padding: 25px 0;
-    }
+    color: var(--text);
+    text-align: center;
+    padding: 25px 0;
+}
     
 .dress-code,
 .gift-section,
@@ -1857,7 +1856,6 @@ transform: rotate(5deg);
     text-align: center;
 }
 
-/* INNER DASHED BORDER */
 .rsvp-box::after {
     content: "";
     position: absolute;
@@ -1867,7 +1865,6 @@ transform: rotate(5deg);
     pointer-events: none;
 }
 
-/* FORM */
 #rsvpForm {
     position: relative;
     z-index: 1;
@@ -1918,7 +1915,6 @@ transform: rotate(5deg);
     min-height: 110px;
 }
 
-/* SUBMIT BUTTON */
 .submit-button {
     display: block;
     width: 100%;
@@ -1947,7 +1943,6 @@ transform: rotate(5deg);
     outline-offset: 4px;
 }
 
-/* RESPONSE MESSAGE */
 #rsvpFeedback {
     position: relative;
     z-index: 1;
@@ -1957,7 +1952,6 @@ transform: rotate(5deg);
     text-align: center;
 }
 
-/* FOOTER */
 .footer {
     background: linear-gradient(
         135deg,
@@ -2018,7 +2012,6 @@ transform: rotate(5deg);
     letter-spacing: 5px;
 }
 
-/* footer links */
 .footer-navigation {
     display: flex;
     justify-content: center;
@@ -2043,7 +2036,6 @@ transform: rotate(5deg);
     transform: translateY(-3px);
 }
 
-/* copy invitation details */
 .copy-details {
     max-width: 450px;
     margin: 0 auto 45px;
@@ -2089,7 +2081,6 @@ transform: rotate(5deg);
     margin: 15px 0 0;
 }
 
-/* little footer ending */
 .footer-small {
     font-family: 'Afacad', sans-serif;
     font-size: .65rem;
@@ -2120,7 +2111,7 @@ transform: rotate(5deg);
     transform: scale(1.025);
 }
 
-
+/* for phone */
 @media (max-width: 550px) {
 
     html {
@@ -2479,7 +2470,7 @@ transform: rotate(5deg);
         line-height: 1.65;
     }
 
-@media (max-width: 550px) {
+    @media (max-width: 550px) {
     .reminders {
         padding: 35px 18px;
     }
@@ -2511,21 +2502,20 @@ transform: rotate(5deg);
         max-width: 110px;
         height: 90px;
     }
-}
+    }
 
-@media (prefers-reduced-motion: reduce) {
+    @media (prefers-reduced-motion: reduce) {
+    .reminder-card,
+    .reminder-card img {
+        transition: none;
+    }}
+
+    @media (prefers-reduced-motion: reduce) {
     .reminder-card,
     .reminder-card img {
         transition: none;
     }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .reminder-card,
-    .reminder-card img {
-        transition: none;
     }
-}
 
     .rsvp-section {
         padding: 45px 15px 55px;
@@ -2697,7 +2687,6 @@ transform: rotate(5deg);
 }
 
 
-/* phone */
 @media (max-width: 360px) {
 
     .opening-heading .opening-heading-h1 {
@@ -2743,14 +2732,13 @@ transform: rotate(5deg);
     }
 }
 
-/* gentle animation */
+/* mas gentle na animation for ppl w sensitive eyes*/
 @media (prefers-reduced-motion: reduce) {
     .top-action-button {
         transition: none;
     }
 }
 
-/* smoote invite transition */
 #mainInvitation {
     animation: invitationFadeIn 1.2s ease both;
 }
@@ -2780,7 +2768,6 @@ transform: rotate(5deg);
     }
 }
 
-/* lock page while envel is showing */
 body:has(#opening:not(.hidden)) {
     overflow: hidden;
 }
@@ -2791,8 +2778,8 @@ body:has(#opening:not(.hidden)) {
     overflow: hidden;
 }
 
-/* idk what this part is lol */
-/* paper morph */
+/* will this even work?? */
+/* paper morph transition */
 .opening-screen {
     transition: opacity 0.9s ease;
 }
@@ -2802,7 +2789,6 @@ body:has(#opening:not(.hidden)) {
     pointer-events: none;
 }
 
-/* letter transformation */
 .letter.letter-morphing {
     transition:
         top 1.2s cubic-bezier(.2,.8,.2,1),
@@ -2815,7 +2801,6 @@ body:has(#opening:not(.hidden)) {
         background 1.2s ease;
 }
 
-/* paper expands to invitiation size */
 .letter.letter-fullscreen {
     top: var(--morph-top) !important;
     left: var(--morph-left) !important;
@@ -2832,13 +2817,11 @@ body:has(#opening:not(.hidden)) {
     box-shadow: 0 5px 18px rgba(117, 86, 107, 0.12) !important;
 }
 
-/* final paper fade */
 .letter.letter-dismiss {
     opacity: 0;
     transition: opacity .55s ease;
 }
 
-/* independent transition papur */
 .letter.letter-morphing {
     position: fixed !important;
     transform: none !important;

@@ -11,6 +11,7 @@ const settings = {
     venueMap: "https://www.google.com/maps/search/?api=1&query=Hiland+Beach+Resort+Budiong+Odiongan+Romblon"
 };
 
+
 // event deets
 document.getElementById("eventDate").textContent = settings.displayDate;
 document.getElementById("eventDay").textContent = settings.eventDay;
@@ -20,27 +21,37 @@ document.getElementById("venueName").textContent = settings.venueName;
 document.getElementById("venueAddress").textContent = settings.venueAddress;
 document.getElementById("venueMap").href = settings.venueMap;
 
+
+// main elements
 const opening = document.getElementById("opening");
 const envelope = document.getElementById("envelope");
 const envelopeCard = envelope.querySelector(".envelope");
+const envelopeSeal = document.querySelector(".envelope-seal");
+
 const mainInvitation = document.getElementById("mainInvitation");
 const openButton = document.getElementById("openButton");
 const tapInstruction = document.getElementById("tapInstruction");
+
 const music = document.getElementById("music");
 const topActionButton = document.getElementById("topActionButton");
 const musicToggleIcon = document.getElementById("musicToggleIcon");
 
+const floatingNav = document.getElementById("floatingNav");
+const floatingCountdown = document.getElementById("floatingCountdown");
+
+let invitationOpened = false;
 let previousScrollY = window.scrollY;
 let scrollButtonReady = false;
 
-let invitationOpened = false;
+let countdownDelayFinished = false;
+let countdownDelayTimer;
 
+
+// invitation opening animation
 async function openInvitation() {
     if (invitationOpened) return;
 
     invitationOpened = true;
-
-    
 
     openButton.style.opacity = "0";
 
@@ -59,6 +70,7 @@ async function openInvitation() {
         envelopeCard.classList.add("letter-ready");
     }, 2700);
 
+    // play bg music
     music.play().catch(() => {
         console.log("Music playback requires user interaction.");
     });
@@ -87,6 +99,7 @@ async function openInvitation() {
         mainInvitation.style.animation = "none";
 
         handleCountdownVisibility();
+
         const targetBox = document.querySelector(".invitation-container");
 
         window.scrollTo(0, 0);
@@ -130,20 +143,21 @@ async function openInvitation() {
 
             // reveal floating buttons after the invitation settles
             setTimeout(() => {
-                const floatingNav = document.getElementById("floatingNav");
-
                 if (floatingNav) {
                     floatingNav.classList.add("visible");
                 }
 
                 if (topActionButton) {
                     topActionButton.classList.add("visible");
+
                     scrollButtonReady = true;
                     previousScrollY = window.scrollY;
                 }
             }, 1000);
+
         }, 1250);
-        
+
+        // delay the floating countdown
         countdownDelayFinished = false;
 
         clearTimeout(countdownDelayTimer);
@@ -156,24 +170,13 @@ async function openInvitation() {
     }, 3200);
 }
 
-topActionButton.addEventListener("click", () => {
-    music.muted = !music.muted;
 
-    if (music.muted) {
-        musicToggleIcon.src = "images/music-control/mute.png";
-        topActionButton.setAttribute("aria-label", "Unmute background music");
-        topActionButton.setAttribute("aria-pressed", "true");
-    } else {
-        musicToggleIcon.src = "images/music-control/unmute.png";
-        topActionButton.setAttribute("aria-label", "Mute background music");
-        topActionButton.setAttribute("aria-pressed", "false");
-    }
-});
-
+// envelope click events
 openButton.addEventListener("click", openInvitation);
-const envelopeSeal = document.querySelector(".envelope-seal");
 
-envelopeSeal.addEventListener("click", (event) => {
+envelope.addEventListener("click", openInvitation);
+
+envelopeSeal.addEventListener("click", event => {
     event.stopPropagation();
 
     if (invitationOpened) return;
@@ -186,8 +189,35 @@ envelopeSeal.addEventListener("click", (event) => {
     }, 1000);
 });
 
-envelope.addEventListener("click", openInvitation);
 
+// background music controls
+topActionButton.addEventListener("click", () => {
+    music.muted = !music.muted;
+
+    if (music.muted) {
+        musicToggleIcon.src = "images/music-control/mute.png";
+
+        topActionButton.setAttribute(
+            "aria-label",
+            "Unmute background music"
+        );
+
+        topActionButton.setAttribute("aria-pressed", "true");
+
+    } else {
+        musicToggleIcon.src = "images/music-control/unmute.png";
+
+        topActionButton.setAttribute(
+            "aria-label",
+            "Mute background music"
+        );
+
+        topActionButton.setAttribute("aria-pressed", "false");
+    }
+});
+
+
+// countdown
 function updateCountdown() {
     const target = new Date(settings.eventDate).getTime();
     const now = Date.now();
@@ -195,7 +225,13 @@ function updateCountdown() {
     const difference = target - now;
 
     const ids = ["days", "hours", "minutes", "seconds"];
-    const floatIds = ["floatDays", "floatHours", "floatMinutes", "floatSeconds"];
+
+    const floatIds = [
+        "floatDays",
+        "floatHours",
+        "floatMinutes",
+        "floatSeconds"
+    ];
 
     if (difference <= 0) {
         ids.forEach(id => {
@@ -227,13 +263,8 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
-/* FLOATING COUNTDOWN VISIBILITY */
 
-const floatingCountdown = document.getElementById("floatingCountdown");
-
-let countdownDelayFinished = false;
-let countdownDelayTimer;
-
+// floating countdown visibility
 function handleCountdownVisibility() {
     const invitationIsOpen = invitationOpened;
     const isAtTop = window.scrollY <= 50;
@@ -248,7 +279,8 @@ window.addEventListener("scroll", handleCountdownVisibility, {
     passive: true
 });
 
-// Check whenever the invitation finishes opening
+
+// observe invitation visibility changes
 const invitationObserver = new MutationObserver(handleCountdownVisibility);
 
 invitationObserver.observe(mainInvitation, {
@@ -272,25 +304,26 @@ const revealObserver = new IntersectionObserver(entries => {
 });
 
 
-/* RSVP DEMONSTRATION */
-
-// This is a local demonstration.
-// Responses are not sent to the website owner.
-
+// rsvp form not yet finished ToT
 document.getElementById("rsvpForm").addEventListener("submit", event => {
     event.preventDefault();
+
     const name = document.getElementById("guestName").value.trim();
     const attendance = document.getElementById("attendance").value;
+
     if (!name || !attendance) return;
+
     document.getElementById("rsvpFeedback").textContent =
         `Thank you, ${name}! Your response: ${attendance}. ♡`;
+
     event.target.reset();
 });
 
+
+// copy invitation details
 const copyDetailsButton = document.getElementById("copyDetailsButton");
 
 copyDetailsButton.addEventListener("click", async () => {
-
     const details = `
 SAMAIRA KASSIEL
 CHRISTENING & FIRST BIRTHDAY CELEBRATION
@@ -316,8 +349,8 @@ We hope to see you there!
     }
 });
 
-/* PHOTO LIGHTBOX */
 
+// gallery lightbox
 const galleryImages = document.querySelectorAll(".gallery-item img");
 
 const lightbox = document.getElementById("lightbox");
@@ -331,8 +364,9 @@ const lightboxNext = document.getElementById("lightboxNext");
 
 let currentImageIndex = 0;
 
-function showLightboxImage(index) {
 
+// display selected gallery image
+function showLightboxImage(index) {
     currentImageIndex =
         (index + galleryImages.length) % galleryImages.length;
 
@@ -348,23 +382,32 @@ function showLightboxImage(index) {
         `${currentImageIndex + 1} / ${galleryImages.length}`;
 }
 
+
+// open lightbox
 function openLightbox(index) {
     showLightboxImage(index);
+
     lightbox.classList.add("active");
     document.body.style.overflow = "hidden";
 }
 
+
+// close lightbox
 function closeLightbox() {
     lightbox.classList.remove("active");
     document.body.style.overflow = "";
 }
 
+
+// gallery image click events
 galleryImages.forEach((img, index) => {
     img.addEventListener("click", () => {
         openLightbox(index);
     });
 });
 
+
+// lightbox navigation
 lightboxPrev.addEventListener("click", () => {
     showLightboxImage(currentImageIndex - 1);
 });
@@ -375,14 +418,15 @@ lightboxNext.addEventListener("click", () => {
 
 lightboxClose.addEventListener("click", closeLightbox);
 
-lightbox.addEventListener("click", (event) => {
+lightbox.addEventListener("click", event => {
     if (event.target === lightbox) {
         closeLightbox();
     }
 });
 
-document.addEventListener("keydown", (event) => {
 
+// lightbox keyboard controls
+document.addEventListener("keydown", event => {
     if (!lightbox.classList.contains("active")) return;
 
     if (event.key === "Escape") {
@@ -396,36 +440,34 @@ document.addEventListener("keydown", (event) => {
     if (event.key === "ArrowRight") {
         showLightboxImage(currentImageIndex + 1);
     }
-
 });
 
-/* TOP BUTTON APPEARANCE + SCROLL BEHAVIOR */
 
+// floating music button scroll behavior
 function handleScroll() {
     if (!scrollButtonReady) return;
 
     const currentScrollY = window.scrollY;
     const difference = currentScrollY - previousScrollY;
 
-    // always show near the top
     if (currentScrollY < 40) {
         topActionButton.classList.remove("scroll-hidden");
+
         previousScrollY = currentScrollY;
         return;
     }
 
-    // ignore tiny scroll movements
     if (Math.abs(difference) < 10) return;
 
     if (difference > 0) {
-        // scrolling down
         topActionButton.classList.add("scroll-hidden");
     } else {
-        // scrolling up
         topActionButton.classList.remove("scroll-hidden");
     }
 
     previousScrollY = currentScrollY;
 }
 
-window.addEventListener("scroll", handleScroll, { passive: true });
+window.addEventListener("scroll", handleScroll, {
+    passive: true
+});
