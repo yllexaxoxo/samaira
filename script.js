@@ -11,8 +11,7 @@ const settings = {
     venueMap: "https://www.google.com/maps/search/?api=1&query=Hiland+Beach+Resort+Budiong+Odiongan+Romblon"
 };
 
-/* EVENT DETAILS */
-
+// event deets
 document.getElementById("eventDate").textContent = settings.displayDate;
 document.getElementById("eventDay").textContent = settings.eventDay;
 document.getElementById("eventTime").textContent = settings.eventTime;
@@ -21,8 +20,6 @@ document.getElementById("venueName").textContent = settings.venueName;
 document.getElementById("venueAddress").textContent = settings.venueAddress;
 document.getElementById("venueMap").href = settings.venueMap;
 
-/* OPENING CARD ANIMATION */
-
 const opening = document.getElementById("opening");
 const envelope = document.getElementById("envelope");
 const envelopeCard = envelope.querySelector(".envelope");
@@ -30,6 +27,11 @@ const mainInvitation = document.getElementById("mainInvitation");
 const openButton = document.getElementById("openButton");
 const tapInstruction = document.getElementById("tapInstruction");
 const music = document.getElementById("music");
+const topActionButton = document.getElementById("topActionButton");
+const musicToggleIcon = document.getElementById("musicToggleIcon");
+
+let previousScrollY = window.scrollY;
+let scrollButtonReady = false;
 
 let invitationOpened = false;
 
@@ -38,109 +40,135 @@ async function openInvitation() {
 
     invitationOpened = true;
 
+    
+
     openButton.style.opacity = "0";
 
     if (tapInstruction) {
         tapInstruction.style.opacity = "0";
     }
 
-    // OPEN THE ENVELOPE
+    // open envelope
     envelopeCard.classList.add("open");
 
-    // Wait for flap + letter slide animation
     setTimeout(() => {
-    envelopeCard.classList.add("letter-ready");
-    }, 2200);
+        envelopeCard.classList.add("flap-finished");
+    }, 850);
+
+    setTimeout(() => {
+        envelopeCard.classList.add("letter-ready");
+    }, 2700);
 
     music.play().catch(() => {
         console.log("Music playback requires user interaction.");
     });
 
-// WAIT FOR THE LETTER TO SLIDE OUT
-setTimeout(async () => {
-    const letter = envelopeCard.querySelector(".letter");
-    const rect = letter.getBoundingClientRect();
-    console.log("Letter found:", letter, "Position:", rect);
-    // MOVE THE LETTER OUTSIDE THE ENVELOPE
-    document.body.appendChild(letter);
+    setTimeout(async () => {
+        const letter = envelopeCard.querySelector(".letter");
+        const rect = letter.getBoundingClientRect();
 
-    Object.assign(letter.style, {
-        position: "fixed",
-        top: `${rect.top}px`,
-        left: `${rect.left}px`,
-        width: `${rect.width}px`,
-        height: `${rect.height}px`,
-        bottom: "auto",
-        right: "auto",
-        margin: "0",
-        transform: "none",
-        zIndex: "99999"
-    });
+        document.body.appendChild(letter);
 
-    // PREPARE THE MAIN INVITATION WITHOUT SHOWING IT
-    mainInvitation.classList.remove("hidden");
-    mainInvitation.style.visibility = "hidden";
-    mainInvitation.style.animation = "none";
+        Object.assign(letter.style, {
+            position: "fixed",
+            top: `${rect.top}px`,
+            left: `${rect.left}px`,
+            width: `${rect.width}px`,
+            height: `${rect.height}px`,
+            bottom: "auto",
+            right: "auto",
+            margin: "0",
+            transform: "none",
+            zIndex: "99999"
+        });
 
-    // FORCE THE BROWSER TO CALCULATE ITS POSITION
-    const targetBox = document.querySelector(".invitation-container");
+        mainInvitation.classList.remove("hidden");
+        mainInvitation.style.visibility = "hidden";
+        mainInvitation.style.animation = "none";
 
-    // RESET THE PAGE POSITION
-    window.scrollTo(0, 0);
+        handleCountdownVisibility();
+        const targetBox = document.querySelector(".invitation-container");
 
-    // WAIT FOR THE LAYOUT TO SETTLE
-    await new Promise(resolve => requestAnimationFrame(resolve));
+        window.scrollTo(0, 0);
 
-    const targetRect = targetBox.getBoundingClientRect();
-    console.log("SCREEN:", window.innerWidth, window.innerHeight);
-    console.log("OPENING:", opening.getBoundingClientRect());
-    console.log("LETTER:", letter.getBoundingClientRect());
-    console.log("INVITATION:", targetRect);
+        await new Promise(resolve => requestAnimationFrame(resolve));
 
-    const correctedTop = 0;
+        const targetRect = targetBox.getBoundingClientRect();
 
-    letter.style.setProperty("--morph-top", `${correctedTop}px`);
-    letter.style.setProperty("--morph-left", `${targetRect.left}px`);
-    letter.style.setProperty("--morph-width", `${targetRect.width}px`);
-    letter.style.setProperty("--morph-height", `${window.innerHeight}px`);
+        const correctedTop = 0;
 
-    // ENABLE THE MORPH TRANSITION
-    letter.classList.add("letter-morphing");
+        letter.style.setProperty("--morph-top", `${correctedTop}px`);
+        letter.style.setProperty("--morph-left", `${targetRect.left}px`);
+        letter.style.setProperty("--morph-width", `${targetRect.width}px`);
+        letter.style.setProperty("--morph-height", `${window.innerHeight}px`);
 
-    requestAnimationFrame(() => {
+        letter.classList.add("letter-morphing");
+
         requestAnimationFrame(() => {
-
-            letter.classList.add("letter-fullscreen");
-            opening.classList.add("morphing");
-
+            requestAnimationFrame(() => {
+                letter.classList.add("letter-fullscreen");
+                opening.classList.add("morphing");
+            });
         });
-    });
 
-    // FINISH THE TRANSITION
-    setTimeout(() => {
-
-        opening.classList.add("hidden");
-
-        // SHOW THE MAIN INVITATION
-        mainInvitation.style.visibility = "visible";
-        mainInvitation.style.animation = "";
-
-        // FADE AWAY THE TRANSITION PAPER
-        letter.classList.add("letter-dismiss");
-
+        // finish the invitation transition
         setTimeout(() => {
-            letter.remove();
-        }, 600);
+            opening.classList.add("hidden");
 
-        // START SCROLL REVEALS
-        document.querySelectorAll(".section-reveal").forEach(section => {
-            revealObserver.observe(section);
-        });
+            mainInvitation.style.visibility = "visible";
+            mainInvitation.style.animation = "";
 
-    }, 1250);
+            letter.classList.add("letter-dismiss");
 
-}, 1900);
+            setTimeout(() => {
+                letter.remove();
+            }, 600);
+
+            document.querySelectorAll(".section-reveal").forEach(section => {
+                revealObserver.observe(section);
+            });
+
+            // reveal floating buttons after the invitation settles
+            setTimeout(() => {
+                const floatingNav = document.getElementById("floatingNav");
+
+                if (floatingNav) {
+                    floatingNav.classList.add("visible");
+                }
+
+                if (topActionButton) {
+                    topActionButton.classList.add("visible");
+                    scrollButtonReady = true;
+                    previousScrollY = window.scrollY;
+                }
+            }, 1000);
+        }, 1250);
+        
+        countdownDelayFinished = false;
+
+        clearTimeout(countdownDelayTimer);
+
+        countdownDelayTimer = setTimeout(() => {
+            countdownDelayFinished = true;
+            handleCountdownVisibility();
+        }, 2200);
+
+    }, 3200);
 }
+
+topActionButton.addEventListener("click", () => {
+    music.muted = !music.muted;
+
+    if (music.muted) {
+        musicToggleIcon.src = "images/music-control/mute.png";
+        topActionButton.setAttribute("aria-label", "Unmute background music");
+        topActionButton.setAttribute("aria-pressed", "true");
+    } else {
+        musicToggleIcon.src = "images/music-control/unmute.png";
+        topActionButton.setAttribute("aria-label", "Mute background music");
+        topActionButton.setAttribute("aria-pressed", "false");
+    }
+});
 
 openButton.addEventListener("click", openInvitation);
 const envelopeSeal = document.querySelector(".envelope-seal");
@@ -160,56 +188,78 @@ envelopeSeal.addEventListener("click", (event) => {
 
 envelope.addEventListener("click", openInvitation);
 
-/* COUNTDOWN */
-
 function updateCountdown() {
     const target = new Date(settings.eventDate).getTime();
     const now = Date.now();
 
     const difference = target - now;
 
+    const ids = ["days", "hours", "minutes", "seconds"];
+    const floatIds = ["floatDays", "floatHours", "floatMinutes", "floatSeconds"];
+
     if (difference <= 0) {
-        ["days", "hours", "minutes", "seconds"].forEach(id => {
+        ids.forEach(id => {
             document.getElementById(id).textContent = "00";
         });
+
+        floatIds.forEach(id => {
+            document.getElementById(id).textContent = "00";
+        });
+
         return;
     }
 
-    const days = Math.floor(
-        difference / (1000 * 60 * 60 * 24)
-    );
+    const values = [
+        Math.floor(difference / (1000 * 60 * 60 * 24)),
+        Math.floor((difference / (1000 * 60 * 60)) % 24),
+        Math.floor((difference / (1000 * 60)) % 60),
+        Math.floor((difference / 1000) % 60)
+    ];
 
-    const hours = Math.floor(
-        (difference / (1000 * 60 * 60)) % 24
-    );
+    values.forEach((value, index) => {
+        const formatted = String(value).padStart(2, "0");
 
-    const minutes = Math.floor(
-        (difference / (1000 * 60)) % 60
-    );
-
-    const seconds = Math.floor(
-        (difference / 1000) % 60
-    );
-
-    document.getElementById("days").textContent =
-        String(days).padStart(2, "0");
-
-    document.getElementById("hours").textContent =
-        String(hours).padStart(2, "0");
-
-    document.getElementById("minutes").textContent =
-        String(minutes).padStart(2, "0");
-
-    document.getElementById("seconds").textContent =
-        String(seconds).padStart(2, "0");
+        document.getElementById(ids[index]).textContent = formatted;
+        document.getElementById(floatIds[index]).textContent = formatted;
+    });
 }
 
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
+/* FLOATING COUNTDOWN VISIBILITY */
 
-/* SCROLL REVEAL ANIMATIONS */
+const floatingCountdown = document.getElementById("floatingCountdown");
 
+let countdownDelayFinished = false;
+let countdownDelayTimer;
+
+function handleCountdownVisibility() {
+    const invitationIsOpen = invitationOpened;
+    const isAtTop = window.scrollY <= 50;
+
+    floatingCountdown.classList.toggle(
+        "visible",
+        invitationIsOpen && isAtTop && countdownDelayFinished
+    );
+}
+
+window.addEventListener("scroll", handleCountdownVisibility, {
+    passive: true
+});
+
+// Check whenever the invitation finishes opening
+const invitationObserver = new MutationObserver(handleCountdownVisibility);
+
+invitationObserver.observe(mainInvitation, {
+    attributes: true,
+    attributeFilter: ["class"]
+});
+
+handleCountdownVisibility();
+
+
+// scroll animation reveal
 const revealObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -235,6 +285,35 @@ document.getElementById("rsvpForm").addEventListener("submit", event => {
     document.getElementById("rsvpFeedback").textContent =
         `Thank you, ${name}! Your response: ${attendance}. ♡`;
     event.target.reset();
+});
+
+const copyDetailsButton = document.getElementById("copyDetailsButton");
+
+copyDetailsButton.addEventListener("click", async () => {
+
+    const details = `
+SAMAIRA KASSIEL
+CHRISTENING & FIRST BIRTHDAY CELEBRATION
+
+Date: March 28, 2027 (Sunday)
+Time: 3:00 PM
+
+Venue: Hiland Beach Resort
+Address: Budiong, Odiongan, Romblon
+
+We hope to see you there!
+    `.trim();
+
+    try {
+        await navigator.clipboard.writeText(details);
+
+        document.getElementById("copyFeedback").textContent =
+            "Invitation details copied! ♡";
+
+    } catch (error) {
+        document.getElementById("copyFeedback").textContent =
+            "Unable to copy. Please try again.";
+    }
 });
 
 /* PHOTO LIGHTBOX */
@@ -319,3 +398,34 @@ document.addEventListener("keydown", (event) => {
     }
 
 });
+
+/* TOP BUTTON APPEARANCE + SCROLL BEHAVIOR */
+
+function handleScroll() {
+    if (!scrollButtonReady) return;
+
+    const currentScrollY = window.scrollY;
+    const difference = currentScrollY - previousScrollY;
+
+    // always show near the top
+    if (currentScrollY < 40) {
+        topActionButton.classList.remove("scroll-hidden");
+        previousScrollY = currentScrollY;
+        return;
+    }
+
+    // ignore tiny scroll movements
+    if (Math.abs(difference) < 10) return;
+
+    if (difference > 0) {
+        // scrolling down
+        topActionButton.classList.add("scroll-hidden");
+    } else {
+        // scrolling up
+        topActionButton.classList.remove("scroll-hidden");
+    }
+
+    previousScrollY = currentScrollY;
+}
+
+window.addEventListener("scroll", handleScroll, { passive: true });
