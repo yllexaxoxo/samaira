@@ -1251,6 +1251,7 @@ transform: rotate(5deg);
     border: 1px solid #DDBCCF;
     border-radius: 15px;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
+    font-family: 'Afacad', serif;
 }
 
 .gallery-item img {
