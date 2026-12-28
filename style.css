@@ -243,7 +243,7 @@ button {
     perspective: 1200px;
     position: relative;
     z-index: 2;
-    margin-bottom: 30px;
+    margin: -20px auto 20px;
     animation: floatEnvelope 3s ease-in-out infinite;
 }
 
@@ -1786,7 +1786,7 @@ transform: rotate(5deg);
     text-align: left;
     flex: 1;
     color: var(--text);
-    font-size: 1rem;
+    font-size: 1.09rem;
     line-height: 1.5;
     letter-spacing: 0.3px;
     margin: 0;

@@ -14,8 +14,8 @@ const settings = {
 
 // event deets
 document.getElementById("eventDate").textContent = settings.displayDate;
-document.getElementById("eventDay").textContent = settings.eventDay;
-document.getElementById("eventTime").textContent = settings.eventTime;
+document.getElementById("eventDay").textContent =
+    `${settings.eventDay} ⬩ ${settings.eventTime}`;
 
 document.getElementById("venueName").textContent = settings.venueName;
 document.getElementById("venueAddress").textContent = settings.venueAddress;
