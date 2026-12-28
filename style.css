@@ -2774,7 +2774,7 @@ button {
 .public-message-card {
     width: 100%;
     min-width: 0;
-    padding: 16px 20px;
+    padding: 15px 15px;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -2821,7 +2821,7 @@ button {
 .public-message-text {
     width: 100%;
     max-width: 100%;
-    margin: 0;
+    margin: 0 auto -10px;
     color: #695565;
     font-size: 1rem;
     line-height: 1.7;
