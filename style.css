@@ -2504,7 +2504,7 @@ transform: rotate(5deg);
     width: 65px;
     max-width: 65px;
     height: auto;
-    margin: -50px auto 50px;
+    margin: -70px auto 50px;
     object-fit: contain;
     }
 
@@ -2558,8 +2558,8 @@ transform: rotate(5deg);
         position: relative;
         width: 100%;
         max-width: 100%;
-        padding: 55px 18px 30px;
-        margin: 25px auto;
+        padding: 55px auto 30px;
+        margin: 50px auto;
     }
 
     .dress-code-box-logo {
@@ -2620,8 +2620,8 @@ transform: rotate(5deg);
         position: relative;
         width: 100%;
         max-width: 100%;
-        padding: 55px 20px 30px;
-        margin: 35px auto;
+        padding: 55px auto 30px;
+        margin: 1px auto;
     }
 
     .gift-guide-logo {
@@ -2650,8 +2650,8 @@ transform: rotate(5deg);
         position: relative;
         width: 100%;
         max-width: 100%;
-        padding: 55px 18px 30px;
-        margin: 40px auto;
+        padding: 55px auto 30px;
+        margin: 1px auto;
     }
 
     .reminders-logo {
@@ -2678,19 +2678,25 @@ transform: rotate(5deg);
 
     .reminder-card {
         min-width: 0;
-        min-height: 150px;
-        padding: 18px;
+        min-height: 20px;
+        padding: 15px;
+        padding-top: 0px;
+        padding-bottom: 0px;
     }
 
     .reminder-card img {
         max-width: 100px;
         height: 85px;
         object-fit: contain;
+        margin-top: -10px;
+        margin-bottom: -10px;
     }
 
     .reminder-card p {
         font-size: .9rem;
         line-height: 1.5;
+        margin-top: -10px;
+        margin-bottom: -10px;
     }
 
     /* rsvp section */
@@ -3097,4 +3103,13 @@ body:has(#opening:not(.hidden)) {
     position: fixed !important;
     transform: none !important;
     margin: 0 !important;
+}
+
+.envelope {
+    pointer-events: none;
+}
+
+.envelope-seal {
+    pointer-events: auto;
+    cursor: pointer;
 }

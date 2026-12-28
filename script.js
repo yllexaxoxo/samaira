@@ -31,7 +31,6 @@ const envelopeSeal = document.querySelector(".envelope-seal");
 
 const mainInvitation = document.getElementById("mainInvitation");
 const openButton = document.getElementById("openButton");
-const tapInstruction = document.getElementById("tapInstruction");
 
 const music = document.getElementById("music");
 const topActionButton = document.getElementById("topActionButton");
@@ -56,10 +55,6 @@ async function openInvitation() {
 
     openButton.style.opacity = "0";
 
-    if (tapInstruction) {
-        tapInstruction.style.opacity = "0";
-    }
-
     // open envelope
     envelopeCard.classList.add("open");
 
@@ -70,11 +65,6 @@ async function openInvitation() {
     setTimeout(() => {
         envelopeCard.classList.add("letter-ready");
     }, 2700);
-
-    // play bg music
-    music.play().catch(() => {
-        console.log("Music playback requires user interaction.");
-    });
 
     setTimeout(async () => {
         const letter = envelopeCard.querySelector(".letter");
@@ -173,14 +163,14 @@ async function openInvitation() {
 
 
 // envelope click events
-openButton.addEventListener("click", openInvitation);
-
-envelope.addEventListener("click", openInvitation);
-
 envelopeSeal.addEventListener("click", event => {
     event.stopPropagation();
 
     if (invitationOpened) return;
+
+    music.play().catch(() => {
+        console.log("Music playback requires user interaction.");
+    });
 
     envelopeCard.classList.add("seal-burst");
 
