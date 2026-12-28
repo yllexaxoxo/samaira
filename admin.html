@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Samaira | Admin Dashboard</title>
+
+    <link rel="stylesheet" href="admin.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&family=Parisienne&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Calistoga&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Afacad:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Corinthia:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- admin login -->
+    <section id="loginSection">
+        <h1>Samaira's Guest Dashboard</h1>
+        <h2>Administrator Login</h2>
+        <p>Please log in to manage Samaira's invitations.</p>
+
+        <form id="loginForm">
+            <label for="adminEmail">Email Address</label>
+            <input
+                type="email"
+                id="adminEmail"
+                placeholder="Enter your email"
+                required
+            >
+            <label for="adminPassword">Password</label>
+            <input
+                type="password"
+                id="adminPassword"
+                placeholder="Enter your password"
+                required
+            >
+            <button type="submit" id="loginButton">
+                LOG IN ♡
+            </button>
+            <p id="loginError"></p>
+        </form>
+    </section>
+
+    <!-- admin dashboard -->
+    <div id="adminDashboard" hidden>
+        <header>
+            <h1>Samaira's Guest Dashboard</h1>
+            <h2>Christening & First Birthday Celebration</h2>
+            <p>March 28, 2027</p>
+            <button id="logoutButton">
+                Log Out
+            </button>
+        </header>
+
+        <main>
+            <section id="overview">
+                <h2>♡ RSVP Overview ♡</h2>
+
+                <p>Total Guests: <span id="totalGuests">0</span></p>
+                <p>Accepted: <span id="acceptedGuests">0</span></p>
+                
+            </section>
+
+            <section id="invitationManager">
+                <h2>♡ Invitation Code Manager ♡</h2>
+                <p>Manage the 50 personal invitation codes for Samaira's celebration.</p>
+
+                <div id="codeOverview">
+                    <p>Available Codes: <span id="availableCodes">0</span></p>
+                    <p>Assigned Codes: <span id="assignedCodes">0</span></p>
+                </div>
+
+                <div id="codeActions">
+                    <button id="generateCodesButton">
+                        Generate 50 Invitation Codes
+                    </button>
+                </div>
+
+                <div id="codeAssignment">
+                    <h3>Assign an Invitation Code</h3>
+                    <label for="availableCodeSelect">
+                        Choose an available code
+                    </label>
+                    <select id="availableCodeSelect">
+                        <option value="">Select a code</option>
+                    </select>
+                    <label for="assignedGuestName">
+                        Guest's Full Name
+                    </label>
+                    <input
+                        type="text"
+                        id="assignedGuestName"
+                        placeholder="Enter guest's full name"
+                    >
+                    <button id="assignCodeButton">
+                        Assign Code
+                    </button>
+                </div>
+
+                <div id="codesContainer">
+                    <p>No invitation codes generated yet.</p>
+                </div>
+            </section>
+
+            <section id="guestList">
+                <h2>♡ Guest Responses ♡</h2>
+                <div id="responsesContainer">
+                    <p>No responses yet.</p>
+                </div>
+            </section>
+
+            <section id="messages">
+                <h2>♡ Messages for Samaira ♡</h2>
+                <p>Choose which guest messages will appear on Samaira's public invitation page.</p>
+                <div id="messagesContainer">
+                    <p>No messages yet.</p>
+                </div>
+            </section>
+
+            <section id="export">
+                <h2>Export Guest List</h2>
+                <button id="exportButton">
+                    Download Excel File
+                </button>
+            </section>
+
+        </main>
+    </div>
+    <script type="module" src="admin.js"></script>
+</body>
+</html>

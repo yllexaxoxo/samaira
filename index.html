@@ -29,6 +29,7 @@
 
 </head>
 
+
 <body>
 
     <button
@@ -526,51 +527,105 @@
                     <h2>⭐︎ Kindly RSVP ⭐︎</h2>
 
                     <p class="section-description">
-                        Please let us know if you'll be joining
-                        our little fairy's celebration!
+                        Your invitation is waiting for you!
+                        Enter your personal invitation code to send
+                        or update your response.
                     </p>
 
                 </div>
 
                 <div class="rsvp-box">
 
-                    <form id="rsvpForm">
+                    <!-- invitation code and guest rsvp -->
 
-                        <label for="guestName">Full Name</label>
-                        <input
-                            id="guestName"
-                            type="text"
-                            placeholder="Enter your full name"
-                            required
-                        >
+                    <div id="rsvpSection">
+                        <form id="rsvpForm">
 
-                        <label for="attendance">Will you be attending?</label>
-                        <select id="attendance" required>
-                            <option value="">Select your response</option>
-                            <option value="Yes, I'll be there">
-                                Yes, I'll be there!
-                            </option>
-                            <option value="Sorry, can't make it">
-                                Sorry, I can't make it.
-                            </option>
-                        </select>
+                            <label for="invitationCode">Your Invitation Code</label>
+                            <input
+                                id="invitationCode"
+                                type="text"
+                                inputmode="numeric"
+                                pattern="[0-9]{6}"
+                                minlength="6"
+                                maxlength="6"
+                                placeholder="Enter your 6-digit code"
+                                autocomplete="off"
+                                required
+                            >
 
-                        <label for="guestMessage">A Little Message</label>
-                        <textarea
-                            id="guestMessage"
-                            rows="4"
-                            placeholder="Leave a little wish for Samaira..."
-                        ></textarea>
+                            <label for="guestName">Full Name</label>
+                            <input
+                                id="guestName"
+                                type="text"
+                                placeholder="Your assigned name will appear here"
+                                maxlength="100"
+                                required
+                                disabled
+                            >
 
-                        <button class="submit-button" type="submit">
-                            SEND MY RESPONSE ♡
-                        </button>
+                            <p id="guestVerificationMessage" hidden></p>
 
-                    </form>
+                            <label for="attendance" id="attendanceLabel">
+                                Will you be attending?
+                            </label>
+
+                            <select id="attendance" required>
+                                <option value="">Select your response</option>
+                                <option value="Yes, I'll be there">
+                                    Yes, I'll be there!
+                                </option>
+                                <option value="Sorry, can't make it">
+                                    Sorry, I can't make it.
+                                </option>
+                            </select>
+
+                            <!-- companion selection -->
+                            <div id="companionSection" class="companion-section" hidden>
+
+                                <label for="companions">
+                                    How many companions will you bring?
+                                </label>
+
+                                <select id="companions">
+                                    <option value="0">Just me (0 companions)</option>
+                                    <option value="1">Me + 1 companion</option>
+                                    <option value="2">Me + 2 companions</option>
+                                </select>
+
+                                <p class="companion-note">
+                                    Note: You may bring up to two lovely
+                                    companions along on this enchanted celebration!
+                                </p>
+
+                            </div>
+
+                            <label for="guestMessage">A Little Message</label>
+
+                            <textarea
+                                id="guestMessage"
+                                rows="4"
+                                maxlength="500"
+                                placeholder="Leave a little wish for Samaira..."
+                            ></textarea>
+
+                            <button class="submit-button" type="submit">
+                                SEND MY RESPONSE ♡
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                    <p id="rsvpClosedMessage" hidden>
+                        RSVPs are officially closed.
+                        Thank you for your interest in celebrating with Samaira! ♡
+                    </p>
 
                     <p id="rsvpFeedback" aria-live="polite"></p>
 
                 </div>
+
             </section>
 
             <!-- footer section -->
@@ -593,6 +648,7 @@
                     <p>KEEP A LITTLE PIECE OF THIS DAY</p>
 
                     <button
+                        type="button"
                         id="copyDetailsButton"
                         class="copy-details-button"
                     >
@@ -624,12 +680,20 @@
     <!-- gallery lightbox -->
     <div class="lightbox" id="lightbox">
 
-        <button class="lightbox-close" id="lightboxClose">
-            &times;
+        <button
+            type="button"
+            class="lightbox-close"
+            id="lightboxClose"
+        >
+        &times;
         </button>
 
-        <button class="lightbox-arrow prev" id="lightboxPrev">
-            &#10094;
+        <button
+            type="button"
+            class="lightbox-arrow prev"
+            id="lightboxPrev"
+        >
+        &#10094;
         </button>
 
         <div class="lightbox-content">
@@ -638,13 +702,53 @@
             <span id="lightboxCounter"></span>
         </div>
 
-        <button class="lightbox-arrow next" id="lightboxNext">
-            &#10095;
+        <button
+            type="button"
+            class="lightbox-arrow next"
+            id="lightboxNext"
+        >
+        &#10095;       
         </button>
-
     </div>
 
-    <script src="script.js"></script>
+    <!-- rsvp confirmation popup -->
+    <div
+        id="rsvpSuccessPopup"
+        class="success-popup"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="successPopupTitle"
+        hidden
+    >
 
+        <div class="success-popup-content">
+
+            <button
+                type="button"
+                class="popup-close"
+                id="closeSuccessPopup"
+                aria-label="Close popup"
+            >
+                &times;
+            </button>
+
+            <div class="success-sparkle">✧･ﾟ: *✧･ﾟ:*</div>
+
+            <h2 id="successPopupTitle">♡ RSVP SUCCESSFUL! ♡</h2>
+
+            <p id="successGuestName">
+                Thank you for responding!
+            </p>
+
+            <p class="popup-description" id="popupDescription">
+                Your response has been successfully saved!
+            </p>
+
+            <p class="popup-thankyou">
+                We can't wait to celebrate with you! ♡
+            </p>
+        </div>
+    </div>
+    <script type="module" src="script.js"></script>
 </body>
 </html>

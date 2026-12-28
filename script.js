@@ -22,6 +22,15 @@ document.getElementById("venueName").textContent = settings.venueName;
 document.getElementById("venueAddress").textContent = settings.venueAddress;
 document.getElementById("venueMap").href = settings.venueMap;
 
+import { db } from "./firebase.js";
+
+import {
+    doc,
+    getDoc,
+    setDoc,
+    updateDoc,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 // main elements
 const opening = document.getElementById("opening");
@@ -294,21 +303,316 @@ const revealObserver = new IntersectionObserver(entries => {
     threshold: 0.12
 });
 
+ // rsvp form elements
+const rsvpForm = document.getElementById("rsvpForm");
+const guestNameInput = document.getElementById("guestName");
+const guestVerificationMessage = document.getElementById("guestVerificationMessage");
+const invitationCodeInput = document.getElementById("invitationCode");
+const attendanceSelect = document.getElementById("attendance");
+const companionSection = document.getElementById("companionSection");
+const companionSelect = document.getElementById("companions");
+const guestMessageInput = document.getElementById("guestMessage");
 
-// rsvp form not yet finished ToT
-document.getElementById("rsvpForm").addEventListener("submit", event => {
+const closedMessage = document.getElementById("rsvpClosedMessage");
+const rsvpFeedback = document.getElementById("rsvpFeedback");
+const submitButton = rsvpForm.querySelector(".submit-button");
+
+// popup elements
+const successPopup = document.getElementById("rsvpSuccessPopup");
+const successPopupTitle = document.getElementById("successPopupTitle");
+const popupDescription = document.getElementById("popupDescription");
+const successGuestName = document.getElementById("successGuestName");
+const closeSuccessPopup = document.getElementById("closeSuccessPopup");
+
+// rsvp deadline
+const rsvpDeadline = new Date("2027-03-10T00:00:00+08:00");
+
+// display success popup
+function showSuccessPopup(name, description) {
+
+    successPopupTitle.textContent = "♡ RSVP SUCCESSFUL! ♡";
+    successGuestName.textContent = `Thank you, ${name}!`;
+    popupDescription.textContent = description;
+
+    successPopup.hidden = false;
+}
+
+// check rsvp deadline
+function checkRSVPDeadline() {
+
+    const isClosed = new Date() >= rsvpDeadline;
+
+    if (isClosed) {
+
+        rsvpForm.hidden = true;
+        companionSection.hidden = true;
+        closedMessage.hidden = false;
+
+    } else {
+
+        rsvpForm.hidden = false;
+        closedMessage.hidden = true;
+    }
+
+    return isClosed;
+}
+
+// reset guest fields
+function resetGuestFields() {
+
+    guestNameInput.value = "";
+    guestNameInput.disabled = true;
+
+    guestVerificationMessage.textContent = "";
+    guestVerificationMessage.hidden = true;
+
+    guestMessageInput.value = "";
+    guestMessageInput.disabled = false;
+
+    attendanceSelect.value = "";
+    companionSelect.value = "0";
+
+    companionSection.hidden = true;
+}
+
+// load an existing response
+async function loadExistingResponse() {
+
+    const invitationCode = invitationCodeInput.value.trim();
+
+    resetGuestFields();
+
+    if (!/^[0-9]{6}$/.test(invitationCode)) {
+        return;
+    }
+
+    rsvpFeedback.textContent = "Checking your invitation code...";
+
+    let lookupStage = "invitation code lookup";
+
+    try {
+
+        const invitationRef = doc(
+            db,
+            "invitationCodes",
+            invitationCode
+        );
+
+        const invitationSnapshot = await getDoc(invitationRef);
+
+        if (
+            !invitationSnapshot.exists() ||
+            invitationSnapshot.data().assigned !== true
+        ) {
+
+            rsvpFeedback.textContent =
+                "We couldn't find a valid invitation. Please check your code.";
+
+            return;
+        }
+
+        const invitation = invitationSnapshot.data();
+
+        guestNameInput.value = invitation.guestName;
+        guestNameInput.disabled = true;
+
+        guestVerificationMessage.textContent =
+            `✧ Welcome, ${invitation.guestName}! Your invitation has been verified. ♡`;
+
+        guestVerificationMessage.hidden = false;
+
+        const responseRef = doc(
+            db,
+            "guestResponses",
+            invitationCode
+        );
+
+        lookupStage = "guest response lookup";
+
+        const responseSnapshot = await getDoc(responseRef);
+
+        if (responseSnapshot.exists()) {
+
+            const response = responseSnapshot.data();
+
+            guestMessageInput.value = response.message;
+            guestMessageInput.disabled = true;
+
+            attendanceSelect.value = response.attendance;
+            companionSelect.value = String(response.companions);
+
+            companionSection.hidden =
+                response.attendance !== "Yes, I'll be there";
+
+            rsvpFeedback.textContent =
+                "Your previous response was found. You may update your attendance and companions. ♡";
+
+        } else {
+
+            rsvpFeedback.textContent =
+                "Your invitation is verified! You may now send your RSVP. ♡";
+        }
+
+    } catch (error) {
+
+        console.error("Invitation lookup stage:", lookupStage);
+        console.error("Invitation lookup error:", error);
+        console.error("Error code:", error.code);
+        console.error("Error message:", error.message);
+
+        rsvpFeedback.textContent =
+            "We couldn't verify this invitation. Please try again.";
+    }
+}
+
+// check invitation code
+invitationCodeInput.addEventListener("blur", loadExistingResponse);
+
+invitationCodeInput.addEventListener("input", () => {
+
+    resetGuestFields();
+    rsvpFeedback.textContent = "";
+});
+
+// show or hide companion selection
+attendanceSelect.addEventListener("change", () => {
+
+    if (attendanceSelect.value === "Yes, I'll be there") {
+
+        companionSection.hidden = false;
+
+    } else {
+
+        companionSection.hidden = true;
+        companionSelect.value = "0";
+    }
+
+});
+
+// submit rsvp
+rsvpForm.addEventListener("submit", async event => {
+
     event.preventDefault();
 
-    const name = document.getElementById("guestName").value.trim();
-    const attendance = document.getElementById("attendance").value;
+    if (checkRSVPDeadline()) return;
 
-    if (!name || !attendance) return;
+    const invitationCode = invitationCodeInput.value.trim();
+    const name = guestNameInput.value.trim();
+    const attendance = attendanceSelect.value;
 
-    document.getElementById("rsvpFeedback").textContent =
-        `Thank you, ${name}! Your response: ${attendance}. ♡`;
+    const companions = attendance === "Yes, I'll be there"
+        ? Number(companionSelect.value)
+        : 0;
 
-    event.target.reset();
+    const message = guestMessageInput.value.trim();
+
+    if (!/^[0-9]{6}$/.test(invitationCode)) {
+
+        rsvpFeedback.textContent =
+            "Please enter a valid six-digit invitation code.";
+
+        return;
+    }
+
+    if (!name || !attendance) {
+
+        rsvpFeedback.textContent =
+            "Please complete all required fields.";
+
+        return;
+    }
+
+    submitButton.disabled = true;
+    submitButton.textContent = "SENDING YOUR RESPONSE...";
+
+    rsvpFeedback.textContent = "";
+
+    try {
+
+        const responseRef = doc(
+            db,
+            "guestResponses",
+            invitationCode
+        );
+
+        const responseSnapshot = await getDoc(responseRef);
+
+        if (responseSnapshot.exists()) {
+
+            const response = responseSnapshot.data();
+
+            if (name !== response.name) {
+
+                throw new Error("name-mismatch");
+            }
+
+            await updateDoc(responseRef, {
+
+                attendance: attendance,
+                companions: companions,
+                updatedAt: serverTimestamp()
+
+            });
+
+        } else {
+
+            await setDoc(responseRef, {
+
+                name: name,
+                attendance: attendance,
+                companions: companions,
+                message: message,
+                updatedAt: serverTimestamp()
+
+            });
+        }
+
+        showSuccessPopup(
+            name,
+            "Your response has been successfully saved!"
+        );
+
+        rsvpFeedback.textContent =
+            `Thank you, ${name}! Your response has been saved. ♡`;
+
+        rsvpForm.reset();
+        resetGuestFields();
+
+    } catch (error) {
+
+        console.error("RSVP submission error:", error);
+
+        if (
+            error.code === "permission-denied" ||
+            error.message === "name-mismatch"
+        ) {
+
+            rsvpFeedback.textContent =
+                "Your invitation code or assigned name is incorrect. Please check your details.";
+
+        } else {
+
+            rsvpFeedback.textContent =
+                "Something went wrong while saving your response. Please try again.";
+        }
+
+    } finally {
+
+        submitButton.disabled = false;
+        submitButton.textContent = "SEND MY RESPONSE ♡";
+    }
+
 });
+
+// close confirmation popup
+closeSuccessPopup.addEventListener("click", () => {
+
+    successPopup.hidden = true;
+
+});
+
+// check deadline when the page loads
+checkRSVPDeadline();
 
 
 // copy invitation details
@@ -415,7 +719,6 @@ lightbox.addEventListener("click", event => {
     }
 });
 
-
 // lightbox keyboard controls
 document.addEventListener("keydown", event => {
     if (!lightbox.classList.contains("active")) return;
@@ -432,7 +735,6 @@ document.addEventListener("keydown", event => {
         showLightboxImage(currentImageIndex + 1);
     }
 });
-
 
 // floating music button scroll behavior
 function handleScroll() {

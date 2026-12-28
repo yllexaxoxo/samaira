@@ -3113,3 +3113,345 @@ body:has(#opening:not(.hidden)) {
     pointer-events: auto;
     cursor: pointer;
 }
+
+/* RSVP SUCCESS POPUP */
+
+.success-popup {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    overflow-y: auto;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    background: rgba(65, 43, 59, 0.55);
+    backdrop-filter: blur(6px);
+}
+
+.success-popup[hidden] {
+    display: none;
+}
+
+.success-popup-content {
+    position: relative;
+
+    width: 100%;
+    max-width: 420px;
+
+    padding: 40px 28px;
+
+    background: var(--cream);
+    border: 2px solid var(--pink-dark);
+    border-radius: 24px;
+
+    text-align: center;
+    color: var(--text);
+
+    box-shadow: 0 15px 50px rgba(70, 40, 60, 0.2);
+
+    animation: popupAppear 0.4s ease;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+@keyframes popupAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.popup-close {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+
+    border: none;
+    background: none;
+
+    font-size: 28px;
+    color: var(--text);
+
+    cursor: pointer;
+}
+
+.popup-close:hover {
+    color: var(--pink-dark);
+    transform: scale(1.1);
+}
+
+.success-sparkle {
+    color: var(--gold);
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.success-popup-content h2 {
+    color: var(--pink-dark);
+    font-family: inherit;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.success-popup-content p {
+    line-height: 1.6;
+}
+
+.popup-description {
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.invitation-code-box {
+    margin: 24px 0;
+    padding: 20px 12px;
+
+    background: #f8e8ef;
+    border: 1px dashed var(--pink-dark);
+    border-radius: 16px;
+}
+
+.invitation-code-box span {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.invitation-code-box h3 {
+    font-size: 20px;
+    overflow-wrap: anywhere;
+    color: var(--text);
+    margin-bottom: 15px;
+}
+
+#copyInvitationCode {
+    padding: 11px 22px;
+
+    border: none;
+    border-radius: 30px;
+
+    background: var(--pink-dark);
+    color: white;
+
+    font-size: 12px;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#copyInvitationCode:hover {
+    transform: translateY(-2px);
+    opacity: 0.85;
+}
+
+.popup-reminder {
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.popup-thankyou {
+    color: var(--pink-dark);
+    font-size: 14px;
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+    .success-popup-content {
+        padding: 35px 20px;
+    }
+
+    .success-popup-content h2 {
+        font-size: 20px;
+    }
+
+    .invitation-code-box h3 {
+        font-size: 17px;
+    }
+}
+
+
+
+/* household registration */
+
+#registrationSection {
+    width: 100%;
+    max-width: 520px;
+    margin: 35px auto;
+    padding: 30px 25px;
+
+    background: rgba(255, 248, 251, 0.9);
+    border: 1px solid #efd5e1;
+    border-radius: 22px;
+
+    box-shadow: 0 8px 25px rgba(190, 125, 155, 0.12);
+
+    text-align: center;
+}
+
+#registrationSection h3 {
+    margin-bottom: 12px;
+
+    color: #a65e7d;
+    font-family: inherit;
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+#registrationSection p {
+    max-width: 400px;
+    margin: 0 auto 25px;
+
+    color: #8d7180;
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+#registrationForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    text-align: left;
+}
+
+#registrationForm label {
+    margin-top: 5px;
+
+    color: #95677b;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+#registrationForm input {
+    width: 100%;
+    padding: 13px 15px;
+
+    background: #fffdfd;
+    border: 1px solid #ead2dd;
+    border-radius: 12px;
+
+    color: #765565;
+    font-family: inherit;
+    font-size: 0.95rem;
+
+    outline: none;
+    transition: border-color 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+#registrationForm input::placeholder {
+    color: #c5a9b7;
+}
+
+#registrationForm input:focus {
+    border-color: #d99bb7;
+    box-shadow: 0 0 0 3px rgba(217, 155, 183, 0.15);
+}
+
+#registrationForm .submit-button {
+    width: 100%;
+    margin-top: 15px;
+    padding: 14px 18px;
+
+    background: linear-gradient(135deg, #e9b5cb, #d991b2);
+    border: 1px solid #d58eae;
+    border-radius: 30px;
+
+    color: #fff;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 14px rgba(194, 125, 157, 0.2);
+
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease,
+                opacity 0.25s ease;
+}
+
+#registrationForm .submit-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(194, 125, 157, 0.28);
+}
+
+#registrationForm .submit-button:active {
+    transform: scale(0.98);
+}
+
+#registrationForm .submit-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* mobile registration layout */
+
+@media (max-width: 600px) {
+    #registrationSection {
+        width: calc(100% - 30px);
+        margin: 25px auto;
+        padding: 25px 20px;
+    }
+
+    #registrationSection h3 {
+        font-size: 1.2rem;
+    }
+
+    #registrationSection p {
+        font-size: 0.88rem;
+    }
+}
+
+
+
+/* returning guest heading */
+
+#rsvpSection {
+    width: 100%;
+    max-width: 520px;
+    margin: 40px auto;
+    text-align: center;
+}
+
+#rsvpSection h3 {
+    margin: 12px 0 15px;
+
+    color: #a65e7d;
+    font-family: inherit;
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+#rsvpSection .section-divider {
+    color: #d99bb7;
+    font-size: 1.1rem;
+    letter-spacing: 5px;
+    opacity: 0.85;
+}
+
+@media (max-width: 600px) {
+    #rsvpSection h3 {
+        font-size: 1.15rem;
+    }
+
+    #rsvpSection .section-divider {
+        font-size: 1rem;
+    }
+}
