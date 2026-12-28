@@ -952,6 +952,21 @@ button {
     text-shadow: 0 1px 5px #e9a2c97e;
 }
 
+.fairy-logo-deets {
+    display: block;
+    width: 65%;
+    max-width: 60px;
+    height: auto;
+    margin: -110px auto 50px;
+    object-fit: contain;
+
+    transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.fairy-logo-deets:hover {
+    transform: scale(1.12);
+}
+
 .details .eyebrow {
     font-family: 'Afacad', sans-serif;
     font-size: 1.25rem;
@@ -1437,12 +1452,18 @@ transform: rotate(5deg);
 
     width: 85px;
     height: 85px;
+    z-index: 2;
+}
 
+.dress-code-box-logo {
     background-image: url("images/fairy logo.png");
-    background-size: 75px;
-    background-repeat: no-repeat;
-    background-position: center;
-
+    position: absolute;
+    top: -33px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
     z-index: 2;
 }
 
@@ -1465,7 +1486,6 @@ transform: rotate(5deg);
     max-width: 650px;
     margin: 40px auto 20px;
 }
-
 
 .dress-code .eyebrow {
     font-family: 'Afacad', sans-serif;
@@ -1561,7 +1581,7 @@ transform: rotate(5deg);
 
 .gift-guide-box {
     max-width: 650px;
-    margin: 50px auto;
+    margin: 40px auto 80px;
     padding: 45px 35px;
     border: 1px solid #DDBCCF;
     border-radius: 25px;
@@ -1582,7 +1602,7 @@ transform: rotate(5deg);
 .gift-guide-logo {
     background-image: url("images/fairy logo.png");
     position: absolute;
-    top: -35px;
+    top: -33px;
     left: 50%;
     transform: translateX(-50%);
     width: 85px;
@@ -1653,6 +1673,7 @@ transform: rotate(5deg);
 
 .reminders {
     padding: 50px 20px;
+    margin: 50px auto;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -1662,7 +1683,7 @@ transform: rotate(5deg);
 .reminders-box {
     width: 100%;
     max-width: 650px;
-    margin: 50px auto;
+    margin: 40px auto 40px;
     padding: 45px 35px;
     border: 1px solid #DDBCCF;
     border-radius: 25px;
@@ -1679,7 +1700,7 @@ transform: rotate(5deg);
 
 .reminders-logo {
     position: absolute;
-    top: -35px;
+    top: -33px;
     left: 50%;
     transform: translateX(-50%);
     width: 85px;
@@ -1726,21 +1747,23 @@ transform: rotate(5deg);
 }
 
 .reminder-list {
-    display: grid;
+    display: flex;
+    flex-direction: column;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px;
+    gap: 16px;
     max-width: 500px;
     margin: 0 auto;
 }
 
 .reminder-card {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
-    justify-content: center;
-    gap: 12px;
-    padding: 18px 15px;
-    min-height: 190px;
+    justify-content: flex-start;
+    gap: 15px;
+    padding: 15px 20px;
+    text-align: left;
+    min-height: 40px;
     background: rgba(243, 220, 232, 0.28);
     border: 1px solid rgba(219, 169, 194, 0.35);
     border-radius: 18px;
@@ -1751,20 +1774,22 @@ transform: rotate(5deg);
 }
 
 .reminder-card img {
-    width: 100%;
-    max-width: 115px;
-    height: 100px;
+    width: 40px;
+    height: 40px;
     object-fit: contain;
+    flex-shrink: 0;
     transition: transform 0.35s ease;
 }
 
 .reminder-card p {
     font-family: 'Afacad', sans-serif;
-    max-width: 220px;
+    text-align: left;
+    flex: 1;
     color: var(--text);
     font-size: 1rem;
     line-height: 1.5;
     letter-spacing: 0.3px;
+    margin: 0;
 }
 
 .reminder-card:hover {
