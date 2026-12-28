@@ -64,7 +64,7 @@ async function openInvitation() {
     envelopeCard.classList.add("open");
 
     setTimeout(() => {
-        envelopeCard.classLis.add("flap-finished");
+        envelopeCard.classList.add("flap-finished");
     }, 850);
 
     setTimeout(() => {
@@ -99,7 +99,7 @@ async function openInvitation() {
         mainInvitation.style.visibility = "hidden";
         mainInvitation.style.animation = "none";
 
-        handleCountdownVisibility()t;
+        handleCountdownVisibility();
 
         const targetBox = document.querySelector(".invitation-container");
 
