@@ -14,6 +14,7 @@ const settings = {
 
 // event deets
 document.getElementById("eventDate").textContent = settings.displayDate;
+
 document.getElementById("eventDay").textContent =
     `${settings.eventDay} ⬩ ${settings.eventTime}`;
 
@@ -63,7 +64,7 @@ async function openInvitation() {
     envelopeCard.classList.add("open");
 
     setTimeout(() => {
-        envelopeCard.classList.add("flap-finished");
+        envelopeCard.classLis.add("flap-finished");
     }, 850);
 
     setTimeout(() => {
@@ -98,7 +99,7 @@ async function openInvitation() {
         mainInvitation.style.visibility = "hidden";
         mainInvitation.style.animation = "none";
 
-        handleCountdownVisibility();
+        handleCountdownVisibility()t;
 
         const targetBox = document.querySelector(".invitation-container");
 
