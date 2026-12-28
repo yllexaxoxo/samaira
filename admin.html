@@ -10,15 +10,12 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&family=Parisienne&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Calistoga&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Afacad:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Corinthia:wght@400;700&display=swap" rel="stylesheet">
 </head>
-
 <body>
-
     <!-- admin login -->
     <section id="loginSection">
         <h1>Samaira's Guest Dashboard</h1>
@@ -33,6 +30,7 @@
                 placeholder="Enter your email"
                 required
             >
+
             <label for="adminPassword">Password</label>
             <input
                 type="password"
@@ -40,9 +38,11 @@
                 placeholder="Enter your password"
                 required
             >
+
             <button type="submit" id="loginButton">
                 LOG IN ♡
             </button>
+
             <p id="loginError"></p>
         </form>
     </section>
@@ -53,7 +53,7 @@
             <h1>Samaira's Guest Dashboard</h1>
             <h2>Christening & First Birthday Celebration</h2>
             <p>March 28, 2027</p>
-            <button id="logoutButton">
+            <button type="button" id="logoutButton">
                 Log Out
             </button>
         </header>
@@ -61,10 +61,8 @@
         <main>
             <section id="overview">
                 <h2>♡ RSVP Overview ♡</h2>
-
                 <p>Total Guests: <span id="totalGuests">0</span></p>
                 <p>Accepted: <span id="acceptedGuests">0</span></p>
-                
             </section>
 
             <section id="invitationManager">
@@ -77,19 +75,21 @@
                 </div>
 
                 <div id="codeActions">
-                    <button id="generateCodesButton">
+                    <button type="button" id="generateCodesButton">
                         Generate 50 Invitation Codes
                     </button>
                 </div>
 
                 <div id="codeAssignment">
                     <h3>Assign an Invitation Code</h3>
+
                     <label for="availableCodeSelect">
                         Choose an available code
                     </label>
                     <select id="availableCodeSelect">
                         <option value="">Select a code</option>
                     </select>
+
                     <label for="assignedGuestName">
                         Guest's Full Name
                     </label>
@@ -98,7 +98,8 @@
                         id="assignedGuestName"
                         placeholder="Enter guest's full name"
                     >
-                    <button id="assignCodeButton">
+
+                    <button type="button" id="assignCodeButton">
                         Assign Code
                     </button>
                 </div>
@@ -125,13 +126,13 @@
 
             <section id="export">
                 <h2>Export Guest List</h2>
-                <button id="exportButton">
+                <button type="button" id="exportButton">
                     Download Excel File
                 </button>
             </section>
-
         </main>
     </div>
+
     <script type="module" src="admin.js"></script>
 </body>
 </html>

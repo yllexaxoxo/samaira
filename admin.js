@@ -1,12 +1,9 @@
-
 import { db, auth } from "./firebase.js";
-
 import {
     signInWithEmailAndPassword,
     onAuthStateChanged,
     signOut
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-
 import {
     collection,
     doc,
@@ -86,15 +83,10 @@ loginForm.addEventListener("submit", async (event) => {
 
     loginButton.disabled = true;
     loginButton.textContent = "LOGGING IN...";
-
     displayLoginError("");
 
     try {
-        const userCredential = await signInWithEmailAndPassword(
-            auth,
-            email,
-            password
-        );
+        const userCredential = await signInWithEmailAndPassword(auth, email, password);
 
         if (userCredential.user.uid !== ADMIN_UID) {
             await signOut(auth);
@@ -132,7 +124,6 @@ onAuthStateChanged(auth, async (user) => {
         await signOut(auth);
         showLogin();
         displayLoginError("Unauthorized account.");
-
         return;
     }
 
@@ -182,10 +173,7 @@ async function generateCodes() {
     generateCodesButton.textContent = "GENERATING...";
 
     try {
-        const snapshot = await getDocs(
-            collection(db, "invitationCodes")
-        );
-
+        const snapshot = await getDocs(collection(db, "invitationCodes"));
         const existingCodes = new Set();
 
         snapshot.forEach((document) => {
@@ -205,7 +193,6 @@ async function generateCodes() {
 
         while (newCodes.size < codesToGenerate) {
             const code = generateInvitationCode();
-
             if (!existingCodes.has(code)) {
                 newCodes.add(code);
             }
@@ -213,7 +200,6 @@ async function generateCodes() {
 
         newCodes.forEach((code) => {
             const codeRef = doc(db, "invitationCodes", code);
-
             batch.set(codeRef, {
                 assigned: false,
                 guestName: "",
@@ -222,12 +208,9 @@ async function generateCodes() {
         });
 
         await batch.commit();
-
         alert("Your invitation codes have been generated successfully!");
-
     } catch (error) {
         console.error("Code generation error:", error);
-
         alert("Unable to generate invitation codes. Please check your Firebase rules.");
     } finally {
         generateCodesButton.disabled = false;
@@ -241,64 +224,50 @@ generateCodesButton.addEventListener("click", generateCodes);
 function listenToInvitationCodes() {
     const codesRef = collection(db, "invitationCodes");
 
-    stopCodesListener = onSnapshot(codesRef, (snapshot) => {
-        invitationCodes = [];
+    stopCodesListener = onSnapshot(
+        codesRef,
+        (snapshot) => {
+            invitationCodes = [];
 
-        snapshot.forEach((document) => {
-            if (!/^\d{6}$/.test(document.id)) {
-                return;
-            }
+            snapshot.forEach((document) => {
+                if (!/^\d{6}$/.test(document.id)) return;
 
-            invitationCodes.push({
-                code: document.id,
-                ...document.data()
+                invitationCodes.push({
+                    code: document.id,
+                    ...document.data()
+                });
             });
-        });
 
-        displayInvitationCodes();
-
-    }, (error) => {
-        console.error("Invitation code loading error:", error);
-
-        codesContainer.textContent = "Unable to load invitation codes.";
-    });
+            displayInvitationCodes();
+        },
+        (error) => {
+            console.error("Invitation code loading error:", error);
+            codesContainer.textContent = "Unable to load invitation codes.";
+        }
+    );
 }
 
 // display invitation codes
 function displayInvitationCodes() {
-    invitationCodes.sort(
-        (a, b) => a.code.localeCompare(b.code)
-    );
+    invitationCodes.sort((a, b) => a.code.localeCompare(b.code));
 
-    const available = invitationCodes.filter(
-        code => code.assigned === false
-    );
-
-    const assigned = invitationCodes.filter(
-        code => code.assigned === true
-    );
-
-    const visibleCodes = showAllCodes
-        ? invitationCodes
-        : invitationCodes.slice(0, 4);
+    const available = invitationCodes.filter((code) => code.assigned === false);
+    const assigned = invitationCodes.filter((code) => code.assigned === true);
+    const visibleCodes = showAllCodes ? invitationCodes : invitationCodes.slice(0, 4);
 
     availableCodes.textContent = available.length;
     assignedCodes.textContent = assigned.length;
 
     availableCodeSelect.innerHTML = "";
-
     const defaultOption = document.createElement("option");
     defaultOption.value = "";
     defaultOption.textContent = "Select a code";
-
     availableCodeSelect.appendChild(defaultOption);
 
     available.forEach((code) => {
         const option = document.createElement("option");
-
         option.value = code.code;
         option.textContent = code.code;
-
         availableCodeSelect.appendChild(option);
     });
 
@@ -326,13 +295,11 @@ function displayInvitationCodes() {
 
         codeCard.appendChild(codeName);
         codeCard.appendChild(codeStatus);
-
         codesContainer.appendChild(codeCard);
     });
 
     if (invitationCodes.length > 4) {
         const showMoreButton = document.createElement("button");
-
         showMoreButton.type = "button";
         showMoreButton.className = "show-codes-button";
         showMoreButton.textContent = showAllCodes
@@ -385,23 +352,19 @@ async function assignInvitationCode() {
 
             transaction.update(codeRef, {
                 assigned: true,
-                guestName: guestName,
+                guestName,
                 assignedAt: serverTimestamp()
             });
         });
 
         assignedGuestName.value = "";
         availableCodeSelect.value = "";
-
         alert("Invitation code assigned successfully!");
-
     } catch (error) {
         console.error("Code assignment error:", error);
         console.error("Error code:", error.code);
         console.error("Error message:", error.message);
-
         alert(error.message || "Unable to assign invitation code.");
-
     } finally {
         assignCodeButton.disabled = false;
     }
@@ -413,48 +376,52 @@ assignCodeButton.addEventListener("click", assignInvitationCode);
 function listenToGuestResponses() {
     const responsesRef = collection(db, "guestResponses");
 
-    stopResponsesListener = onSnapshot(responsesRef, (snapshot) => {
-        guestResponses = [];
+    stopResponsesListener = onSnapshot(
+        responsesRef,
+        (snapshot) => {
+            guestResponses = [];
 
-        snapshot.forEach((document) => {
-            guestResponses.push({
-                id: document.id,
-                ...document.data()
+            snapshot.forEach((document) => {
+                guestResponses.push({
+                    id: document.id,
+                    ...document.data()
+                });
             });
-        });
 
-        updateOverview();
-        displayResponses();
-        displayMessages();
-
-    }, (error) => {
-        console.error("Guest response loading error:", error);
-
-        responsesContainer.textContent = "Unable to load guest responses.";
-    });
+            updateOverview();
+            displayResponses();
+            displayMessages();
+        },
+        (error) => {
+            console.error("Guest response loading error:", error);
+            responsesContainer.textContent = "Unable to load guest responses.";
+        }
+    );
 }
 
 // listen to published messages
 function listenToPublicMessages() {
     const messagesRef = collection(db, "publicMessages");
 
-    stopPublicMessagesListener = onSnapshot(messagesRef, (snapshot) => {
-        publicMessages = [];
+    stopPublicMessagesListener = onSnapshot(
+        messagesRef,
+        (snapshot) => {
+            publicMessages = [];
 
-        snapshot.forEach((document) => {
-            publicMessages.push({
-                id: document.id,
-                ...document.data()
+            snapshot.forEach((document) => {
+                publicMessages.push({
+                    id: document.id,
+                    ...document.data()
+                });
             });
-        });
 
-        displayMessages();
-
-    }, (error) => {
-        console.error("Public message loading error:", error);
-
-        messagesContainer.textContent = "Unable to load published messages.";
-    });
+            displayMessages();
+        },
+        (error) => {
+            console.error("Public message loading error:", error);
+            messagesContainer.textContent = "Unable to load published messages.";
+        }
+    );
 }
 
 // check whether a guest accepted
@@ -468,7 +435,6 @@ function guestAccepted(guest) {
 // update rsvp overview
 function updateOverview() {
     const accepted = guestResponses.filter(guestAccepted);
-
     const total = accepted.reduce(
         (sum, guest) => sum + 1 + (Number(guest.companions) || 0),
         0
@@ -489,7 +455,6 @@ function displayResponses() {
 
     guestResponses.forEach((guest) => {
         const guestCard = document.createElement("div");
-
         const name = document.createElement("h3");
         const attendance = document.createElement("p");
         const companions = document.createElement("p");
@@ -504,18 +469,16 @@ function displayResponses() {
         guestCard.appendChild(attendance);
         guestCard.appendChild(companions);
         guestCard.appendChild(message);
-
         responsesContainer.appendChild(guestCard);
     });
 }
 
 // display messages for maimai
-// display messages for maimai
 function displayMessages() {
     messagesContainer.innerHTML = "";
 
     const guestsWithMessages = guestResponses.filter(
-        guest => guest.message && guest.message.trim() !== ""
+        (guest) => guest.message && guest.message.trim() !== ""
     );
 
     if (guestsWithMessages.length === 0) {
@@ -525,7 +488,6 @@ function displayMessages() {
 
     guestsWithMessages.forEach((guest) => {
         const messageCard = document.createElement("div");
-
         const sender = document.createElement("h3");
         const message = document.createElement("p");
         const publishButton = document.createElement("button");
@@ -534,7 +496,7 @@ function displayMessages() {
         message.textContent = guest.message;
 
         const publishedMessage = publicMessages.find(
-            item => item.name === guest.name && item.message === guest.message
+            (item) => item.name === guest.name && item.message === guest.message
         );
 
         if (publishedMessage) {
@@ -545,10 +507,7 @@ function displayMessages() {
                 publishButton.disabled = true;
 
                 try {
-                    await deleteDoc(
-                        doc(db, "publicMessages", publishedMessage.id)
-                    );
-
+                    await deleteDoc(doc(db, "publicMessages", publishedMessage.id));
                 } catch (error) {
                     console.error("Message unpublishing error:", error);
                     alert("Unable to unpublish this message. Please try again.");
@@ -556,7 +515,6 @@ function displayMessages() {
                     publishButton.disabled = false;
                 }
             });
-
         } else {
             publishButton.textContent = "Publish Message";
             publishButton.className = "publish-message-button";
@@ -570,7 +528,6 @@ function displayMessages() {
                         message: guest.message,
                         createdAt: serverTimestamp()
                     });
-
                 } catch (error) {
                     console.error("Message publishing error:", error);
                     alert("Unable to publish this message. Please try again.");
@@ -583,7 +540,6 @@ function displayMessages() {
         messageCard.appendChild(sender);
         messageCard.appendChild(message);
         messageCard.appendChild(publishButton);
-
         messagesContainer.appendChild(messageCard);
     });
 }
@@ -594,28 +550,17 @@ async function exportGuestList() {
     exportButton.textContent = "PREPARING FILE...";
 
     try {
-        const XLSX = await import(
-            "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/+esm"
-        );
-
-        const responseMap = new Map(
-            guestResponses.map(guest => [guest.id, guest])
-        );
-
-        const assignedGuests = invitationCodes.filter(
-            code => code.assigned === true
-        );
+        const XLSX = await import("https://cdn.jsdelivr.net/npm/xlsx@0.18.5/+esm");
+        const responseMap = new Map(guestResponses.map((guest) => [guest.id, guest]));
+        const assignedGuests = invitationCodes.filter((code) => code.assigned === true);
 
         const rows = assignedGuests
             .map((code) => {
                 const response = responseMap.get(code.code);
                 const accepted = response && guestAccepted(response);
-                const companions = response
-                    ? Number(response.companions) || 0
-                    : 0;
+                const companions = response ? Number(response.companions) || 0 : 0;
 
                 let updatedAt = "";
-
                 if (response?.updatedAt?.toDate) {
                     updatedAt = response.updatedAt.toDate().toLocaleString("en-PH");
                 }
@@ -633,7 +578,6 @@ async function exportGuestList() {
             .sort((a, b) => a["Guest Name"].localeCompare(b["Guest Name"]));
 
         const worksheet = XLSX.utils.json_to_sheet(rows);
-
         worksheet["!cols"] = [
             { wch: 18 },
             { wch: 30 },
@@ -645,23 +589,12 @@ async function exportGuestList() {
         ];
 
         const workbook = XLSX.utils.book_new();
-
-        XLSX.utils.book_append_sheet(
-            workbook,
-            worksheet,
-            "Guest List"
-        );
+        XLSX.utils.book_append_sheet(workbook, worksheet, "Guest List");
 
         const date = new Date().toISOString().slice(0, 10);
-
-        XLSX.writeFile(
-            workbook,
-            `Samaira_Guest_List_${date}.xlsx`
-        );
-
+        XLSX.writeFile(workbook, `Samaira_Guest_List_${date}.xlsx`);
     } catch (error) {
         console.error("Guest list export error:", error);
-
         alert("Unable to export the guest list. Please try again.");
     } finally {
         exportButton.disabled = false;
