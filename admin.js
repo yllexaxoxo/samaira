@@ -176,9 +176,9 @@ async function generateCodes() {
         const snapshot = await getDocs(collection(db, "invitationCodes"));
         const existingCodes = new Set();
 
-        snapshot.forEach((document) => {
-            if (/^\d{6}$/.test(document.id)) {
-                existingCodes.add(document.id);
+        snapshot.forEach((docSnapshot) => {
+            if (/^\d{6}$/.test(docSnapshot.id)) {
+                existingCodes.add(docSnapshot.id);
             }
         });
 
@@ -525,6 +525,7 @@ function displayMessages() {
                 try {
                     await addDoc(collection(db, "publicMessages"), {
                         name: guest.name || "Guest",
+                        attendance: guest.attendance || "Attendance not specified",
                         message: guest.message,
                         createdAt: serverTimestamp()
                     });

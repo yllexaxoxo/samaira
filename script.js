@@ -286,6 +286,12 @@ function listenToPublicMessages() {
         (snapshot) => {
             publicMessagesContainer.innerHTML = "";
 
+            const wishCount = document.getElementById("wishCount");
+
+            if (wishCount) {
+                wishCount.textContent = `${snapshot.size} lovely ${snapshot.size === 1 ? "wish" : "wishes"} shared ♡`;
+            }
+
             if (snapshot.empty) {
                 const emptyMessage = document.createElement("p");
                 emptyMessage.className = "wishes-empty";
@@ -294,26 +300,38 @@ function listenToPublicMessages() {
                 return;
             }
 
-            snapshot.forEach((document) => {
-                const guest = document.data();
+            snapshot.forEach((docSnapshot) => {
+                const guest = docSnapshot.data();
 
                 const messageCard = document.createElement("article");
                 const decoration = document.createElement("span");
                 const message = document.createElement("p");
+                const messageFooter = document.createElement("div");
                 const sender = document.createElement("p");
+                const status = document.createElement("span");
 
                 messageCard.className = "public-message-card";
                 decoration.className = "public-message-decoration";
                 message.className = "public-message-text";
+                messageFooter.className = "public-message-footer";
                 sender.className = "public-message-sender";
+                status.className = "public-message-status";
 
                 decoration.textContent = "✧";
                 message.textContent = guest.message || "";
                 sender.textContent = `— ${guest.name || "A Lovely Guest"}`;
+                status.textContent = guest.attendance === "Sorry, can't make it"
+                    ? "With Warm Wishes"
+                    : "Attending";
 
                 messageCard.appendChild(decoration);
                 messageCard.appendChild(message);
-                messageCard.appendChild(sender);
+
+                messageFooter.appendChild(sender);
+                messageFooter.appendChild(status);
+
+                messageCard.appendChild(messageFooter);
+
                 publicMessagesContainer.appendChild(messageCard);
             });
         },

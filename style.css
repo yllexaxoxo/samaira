@@ -2654,3 +2654,292 @@ button {
         transition: none;
     }
 }
+
+
+/* for the msgs */
+
+.wish-count {
+    margin: 0 0 12px;
+    color: #A77D96;
+    font-size: 1rem;
+    letter-spacing: 0.8px;
+    text-align: center;
+}
+
+.wishes-wall {
+    width: 100%;
+    max-width: 650px;
+    margin: 70px auto 10px;
+    padding: 45px 35px;
+    border: 1px solid #DDBCCF;
+    border-radius: 25px;
+    background: radial-gradient(
+        circle,
+        rgba(254, 247, 255, 0.85) 0%,
+        rgba(255, 249, 245, 0.65) 60%,
+        rgba(245, 225, 240, 0.55) 100%
+    );
+    box-shadow: 0 5px 20px rgba(117, 86, 107, 0.08);
+    position: relative;
+    text-align: center;
+    text-shadow: 0 1px 5px #e9a2c97e;
+}
+
+.wishes-wall > * {
+    position: relative;
+    z-index: 1;
+}
+
+.wishes-wall::after {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px dashed #DDBCCF;
+    border-radius: 18px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* wishes heading */
+.wishes-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.wishes-heading .brow {
+    margin-top: 30px;
+    margin-bottom: 8px;
+}
+
+.wishes-heading h2 {
+    line-height: 60px;
+    margin: 20px auto 20px;
+}
+
+/* scrollable messages */
+.public-messages-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 380px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 10px;
+    scroll-behavior: smooth;
+    margin-bottom: 50px;
+
+    mask-image: linear-gradient(
+        to bottom,
+        transparent,
+        black 8%,
+        black 92%,
+        transparent
+    );
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent,
+        black 8%,
+        black 92%,
+        transparent
+    );
+}
+
+/* scrollbar */
+.public-messages-grid::-webkit-scrollbar {
+    width: 5px;
+}
+
+.public-messages-grid::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.public-messages-grid::-webkit-scrollbar-thumb {
+    background: #DDBCCF;
+    border-radius: 10px;
+}
+
+.public-messages-grid::-webkit-scrollbar-thumb:hover {
+    background: #C58EAC;
+}
+
+/* individual message cards */
+.public-message-card {
+    width: 100%;
+    min-width: 0;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    text-align: left;
+    overflow-wrap: anywhere;
+
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid #E8C9D9;
+    border-radius: 15px;
+    box-shadow: 0 3px 10px rgba(117, 86, 107, 0.06);
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease,
+        filter 0.3s ease;
+}
+
+.public-message-card:hover {
+    transform: scale(1.025);
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 6px 18px rgba(117, 86, 107, 0.15);
+    filter: brightness(1.05);
+}
+
+.public-message-card:hover .public-message-decoration {
+    color: #E58AB4;
+    transform: rotate(25deg) scale(1.2);
+}
+
+/* message decoration */
+.public-message-decoration {
+    display: block;
+    margin-bottom: 5px;
+    color: #D99AB9;
+    font-size: 18px;
+    line-height: 1;
+
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+/* message text */
+.public-message-text {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    color: #695565;
+    font-size: 1rem;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    text-align: left;
+}
+
+/* message footer */
+.public-message-footer {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+/* sender name */
+.public-message-sender {
+    margin: 0;
+    color: #A77D96;
+    font-size: .8rem;
+    letter-spacing: 0.8px;
+    font-weight: 600;
+    text-align: left;
+}
+
+/* attendance status */
+.public-message-status {
+    flex-shrink: 0;
+    padding: 5px 10px;
+    border: 1px solid #DDBCCF;
+    border-radius: 20px;
+    background: rgba(254, 247, 255, 0.65);
+    color: #A77D96;
+    font-size: .7rem;
+    letter-spacing: 0.5px;
+    text-align: right;
+}
+
+/* empty messages */
+.wishes-empty {
+    margin: 0;
+    padding: 25px 10px;
+    text-align: center;
+    color: #A77D96;
+    font-size: 0.9rem;
+}
+
+/* attendance status */
+.public-message-status {
+    padding: 5px 13px;
+    border: 1px solid #DDBCCF;
+    border-radius: 20px;
+    background: rgba(254, 247, 255, 0.65);
+    color: #A77D96;
+    font-size: 10px;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+/* fairy note */
+.section-description-2 {
+    max-width: 500px;
+    margin: 20px auto 12px;
+    color: #8F7189;
+    font-size: 0.9rem;
+    line-height: 1.8;
+    text-align: center;
+    text-shadow: 0 1px 5px rgba(233, 162, 201, 0.25);
+    font-weight: 200;
+}
+
+.section-description-2 strong {
+    display: inline;
+    margin-bottom: 8px;
+    color: #8a5c77;
+    font-weight: 1000;
+}
+
+/* rsvp deadline */
+.section-description-3 {
+    width: fit-content;
+    margin: 15px auto 0;
+    padding: 8px 18px;
+    border: 1px solid #DDBCCF;
+    border-radius: 20px;
+    background: rgba(254, 247, 255, 0.65);
+    color: #A77D96;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(117, 86, 107, 0.06);
+}
+
+/* mobile */
+@media (max-width: 600px) {
+    .wishes-wall {
+        width: auto;
+        margin: 60px 15px 35px;
+        padding: 40px 22px;
+        padding-left: 40px;
+        padding-right: 40px;
+        border-radius: 25px;
+    }
+
+    .public-messages-grid {
+        max-height: 350px;
+        padding: 8px;
+    }
+
+    .public-message-card {
+        padding: 14px 15px;
+    }
+}
+
+/* reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .public-message-card,
+    .public-message-decoration {
+        transition: none;
+    }
+
+    .public-message-card:hover,
+    .public-message-card:hover .public-message-decoration {
+        transform: none;
+    }
+}
