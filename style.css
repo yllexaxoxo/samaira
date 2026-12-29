@@ -2533,21 +2533,40 @@ button {
         width: 100%;
         max-width: 100%;
         margin: 25px auto;
-        padding: 0px 30px;
+        padding: 15px 20px;
     }
-    #rsvpForm { width: 100%; margin: 0 auto; }
-    #rsvpForm label { font-size: .9rem; }
+
+    #rsvpForm {
+        width: 100%;
+        margin: 0 auto;
+        }
+
+    #rsvpForm label {
+        display: block;
+        font-size: .9rem;
+        margin-bottom: 6px;
+    }
 
     #rsvpForm input,
     #rsvpForm select,
     #rsvpForm textarea {
+        display: block;
         width: 100%;
         max-width: 100%;
+        box-sizing: border-box;
         padding: 12px;
         font-size: .9rem;
+        margin: 0 auto 12px;
     }
 
-    .submit-button { max-width: 100%; font-size: .8rem; padding: 13px 15px; }
+    .submit-button {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        margin: 15px auto 0;
+        font-size: .8rem;
+    }
 
     .footer { padding: 45px 15px 30px; overflow: hidden; }
     .footer-decoration { font-size: 1.2rem; letter-spacing: 3px; }
@@ -2935,7 +2954,7 @@ button {
         width: calc(100% - 24px);
         max-width: 100%;
         margin: 45px auto 10px;
-        padding: 15px 30px;
+        padding: 8px 10px;
         border-radius: 20px;
     }
 
@@ -3024,6 +3043,14 @@ button {
         margin: 12px auto 0;
         padding: 8px 13px;
         font-size: .7rem;
+        line-height: 1.5;
+    }
+
+    .section-description-4 {
+        width: 100%;
+        margin: 12px auto 8px;
+        padding: 0 20px;
+        font-size: 13px;
         line-height: 1.5;
     }
 }
