@@ -2529,7 +2529,12 @@ button {
     .rsvp-section .section-description-2 { font-size: .95rem; line-height: 1.6; padding: 0 5px; }
     .rsvp-section .section-description-3 { font-size: .95rem; line-height: 1.6; padding: 0 5px; }
 
-    .rsvp-box { width: 100%; max-width: 100%; margin: 25px auto; padding: 35px 22px; }
+    .rsvp-box {
+        width: 100%;
+        max-width: 100%;
+        margin: 25px auto;
+        padding: 0px 30px;
+    }
     #rsvpForm { width: 100%; margin: 0 auto; }
     #rsvpForm label { font-size: .9rem; }
 
@@ -2821,7 +2826,7 @@ button {
 .public-message-text {
     width: 100%;
     max-width: 100%;
-    margin: 0 auto -10px;
+    margin-bottom: -10px;
     color: #695565;
     font-size: 1rem;
     line-height: 1.7;
@@ -2919,24 +2924,132 @@ button {
     box-shadow: 0 3px 10px rgba(117, 86, 107, 0.06);
 }
 
-/* mobile */
+/* mobile wishes wall */
 @media (max-width: 600px) {
+    .wish-count {
+        margin-bottom: 10px;
+        font-size: .85rem;
+    }
+
     .wishes-wall {
-        width: auto;
-        margin: 60px 15px 35px;
-        padding: 40px 22px;
-        padding-left: 40px;
-        padding-right: 40px;
-        border-radius: 25px;
+        width: calc(100% - 24px);
+        max-width: 100%;
+        margin: 45px auto 10px;
+        padding: 15px 30px;
+        border-radius: 20px;
+    }
+
+    .wishes-wall::after {
+        inset: 8px;
+        border-radius: 14px;
+    }
+
+    .wishes-heading {
+        margin-bottom: 20px;
+    }
+
+    .wishes-heading .brow {
+        margin-top: 20px;
+        margin-bottom: 6px;
+        font-size: .8rem;
+    }
+
+    .wishes-heading h2 {
+        margin: 15px auto;
+        font-size: 1.8rem;
+        line-height: 1.3;
     }
 
     .public-messages-grid {
         max-height: 350px;
-        padding: 8px;
+        gap: 10px;
+        padding: 8px 5px;
+        margin-bottom: 30px;
     }
 
     .public-message-card {
-        padding: 14px 15px;
+        padding: 13px;
+        gap: 5px;
+        border-radius: 12px;
+    }
+
+    .public-message-card:hover {
+        transform: none;
+    }
+
+    .public-message-decoration {
+        font-size: 16px;
+    }
+
+    .public-message-text {
+        font-size: .9rem;
+        line-height: 1.6;
+        margin-bottom: -10px;
+    }
+
+    .public-message-footer {
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 8px;
+        margin-top: 10px;
+    }
+
+    .public-message-sender {
+        font-size: .72rem;
+    }
+
+    .public-message-status {
+        padding: 4px 10px;
+        font-size: 9px;
+        letter-spacing: .5px;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .wishes-empty {
+        padding: 20px 8px;
+        font-size: .8rem;
+    }
+
+    .section-description-2 {
+        width: 100%;
+        margin: 12px auto 8px;
+        padding: 0 8px;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .section-description-3 {
+        max-width: calc(100% - 20px);
+        margin: 12px auto 0;
+        padding: 8px 13px;
+        font-size: .7rem;
+        line-height: 1.5;
+    }
+}
+
+/* extra small phones */
+@media (max-width: 360px) {
+    .wishes-wall {
+        width: calc(100% - 16px);
+        padding: 30px 15px;
+    }
+
+    .wishes-heading h2 {
+        font-size: 1.55rem;
+    }
+
+    .public-message-text {
+        font-size: .85rem;
+    }
+
+    .public-message-footer {
+        gap: 7px;
+    }
+
+    .public-message-status {
+        font-size: 8px;
+        padding: 4px 8px;
     }
 }
 
